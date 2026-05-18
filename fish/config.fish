@@ -11,3 +11,6 @@ source /usr/share/cachyos-fish-config/cachyos-config.fish
 
 # SSH Agent
 fish_ssh_agent
+
+ssh-add ~/.ssh/git
+ssh-add ~/.ssh/agora

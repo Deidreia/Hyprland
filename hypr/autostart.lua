@@ -19,4 +19,19 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("hyprpolkitagent")      -- Authentication Daemon
     hl.exec_cmd("hyprpaper")        -- Desktop Background
     hl.exec_cmd("hyprsunset")       -- Bluelight filter at night
+    hl.exec_cmd("spotify", {workspace = "4 silent"})    -- Launch spotify in the 4th workspace
 end)
+
+-- Commented out to show syntax, and not use resources
+--[[
+-- Even that happens on a window getting opened
+hl.on("window.open", function (window)
+  -- Check to see if a newly created window is spotify
+  if string.find(window.title, "Spotify") then
+    hl.notification.create({ text = window.title .. " launched", duration = 3000, icon = 5 })
+--    hl.dispatch(hl.dsp.window.float({ action = "set" }))
+--    hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+  end
+end)
+]]
+

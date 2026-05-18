@@ -43,6 +43,7 @@
 
     // https://man.archlinux.org/man/extra/waybar/waybar-hyprland-workspaces.5.en    
     "hyprland/workspaces": {
+        "on-click": "activate",
         "disable-scroll": true,
         "all-outputs": true,
         "warp-on-scroll": false,

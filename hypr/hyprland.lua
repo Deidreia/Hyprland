@@ -9,6 +9,15 @@
 -- Create your files separately and then require them like this:
 -- require("myColors") // myColors needs to be a .lua file
 
+
+-- Send a notification saying that hyprland was reloaded
+hl.notification.create({ 
+    text = "Hyprland reloaded", 
+    duration = 3000,           -- Duration in milliseconds
+    icon = 5,                  -- (Optional) Icon ID number
+    font_size = 13             -- (Optional) Font size
+})
+
 ------------------
 ---- MONITORS ----
 ------------------
@@ -32,6 +41,15 @@ local menu        = "hyprlauncher"
 -- See https://wiki.hypr.land/Configuring/Basics/Autostart/
 
 require("autostart")
+
+
+-------------------
+---- Shutdown ----
+-------------------
+-- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Expanding-functionality/
+require("shutdown")
+
+
 
 
 -------------------------------
@@ -250,6 +268,8 @@ local mainMod = "SUPER"
 hl.bind("SUPER + SUPER_L", hl.dsp.exec_cmd(menu)) -- L Windows to launch application
 hl.bind("SUPER + SUPER_R", hl.dsp.exec_cmd(menu)) -- R Windows to launch application
 
+hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m window")) -- Take a screenshot of a window
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m region")) -- Take a screenshot of an area defined by the mouse
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
@@ -356,6 +376,7 @@ hl.window_rule({
 
 -- Create custom workspace rules (or just a custom workspace)
 hl.workspace_rule({
-    workspace = "Workspace name goes here",
-    on_created_empty = "firefox",
+    workspace = "Work space you want to do stuff in",
+    on_created_empty = "Something you want to launch",
 });
+
