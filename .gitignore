@@ -1,0 +1,29 @@
+# Blacklist everything, then whitelist things manually
+*
+
+# Useful for not adding  everything on a new machine
+!.gitignore
+
+# Hyprland config files
+!hypr/
+!hypr/*
+
+# Waybar config files
+!waybar/
+!waybar/*
+
+# FiSH config files
+!fish/
+!fish/*
+
+# Fastfetch config files
+!fastfetch/
+!fastfetch/*
+
+# Kitty Terminal
+!kitty/
+!kitty/*
+
+# Swaync (Notifications)
+!swaync/
+!swaync/*
