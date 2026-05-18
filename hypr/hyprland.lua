@@ -264,6 +264,8 @@ hl.device({
 local mainMod = "SUPER"
 
 -- Custom keybinds
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock")) -- Lock the PC
+
 -- TODO make the first two here disable launcher after pressing the windows key a second time
 hl.bind("SUPER + SUPER_L", hl.dsp.exec_cmd(menu)) -- L Windows to launch application
 hl.bind("SUPER + SUPER_R", hl.dsp.exec_cmd(menu)) -- R Windows to launch application
@@ -330,6 +332,10 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 
 -- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
 -- and https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
+
+-- Import Custom window rules
+require("window_rules")
+
 
 -- Example window rules that are useful
 

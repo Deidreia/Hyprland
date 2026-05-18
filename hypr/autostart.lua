@@ -13,14 +13,25 @@ Version: 5-13-26
 
 
 hl.on("hyprland.start", function ()
+    -- QOL
     hl.exec_cmd("mpd")      -- Music Player Daemon
     hl.exec_cmd("waybar")   -- Status bar
     hl.exec_cmd("swaync")   -- Notification Daemon
-    hl.exec_cmd("hyprpolkitagent")      -- Authentication Daemon
+
+    -- Hyprprograms
+    hl.exec_cmd("hyprpolkitagent")  -- Authentication Daemon
     hl.exec_cmd("hyprpaper")        -- Desktop Background
     hl.exec_cmd("hyprsunset")       -- Bluelight filter at night
-    hl.exec_cmd("spotify", {workspace = "4 silent"})    -- Launch spotify in the 4th workspace
-end)
+    hl.exec_cmd("hypridle")         -- Start the Idling daemon to save power
+
+
+    -- My stuff
+    hl.exec_cmd("spotify")  -- Launch spotify
+    hl.exec_cmd("discord")  -- Launch discord
+    hl.exec_cmd("steam")    -- Lanuch Steam
+
+    
+end) -- End to the hyprland.start function. DON'T DELETE IT
 
 -- Commented out to show syntax, and not use resources
 --[[
@@ -34,4 +45,3 @@ hl.on("window.open", function (window)
   end
 end)
 ]]
-
