@@ -1,0 +1,151 @@
+// -*- mode: jsonc -*-
+{
+
+// Documentation: https://github.com/Alexays/Waybar/wiki/Configuration
+
+/**
+ * Options
+ **/
+    "height": 30, // Waybar height (to be removed for auto height)
+    // "width": 1280, // Waybar width
+    "spacing": 4, // Gaps between modules (4px)
+
+
+/**
+ * Module Locations
+ **/
+ 
+    "modules-left": [
+        "hyprland/workspaces",
+        "mpd"
+    ],
+
+    "modules-center": [
+        "hyprland/window"
+    ],
+    
+    "modules-right": [
+        "network",
+        "bluetooth",
+        "cpu",
+        "memory",
+        "clock",
+        "custom/power"
+    ],
+
+
+/**
+ * Module configuration/options
+ * ------------------------------------------------------------------------------------------------
+ * If configuration options exist (and I've configured them), there will be a comment with 
+ * a link on where to where that info came from, directly above each JS object.
+ **/ 
+
+    // https://man.archlinux.org/man/extra/waybar/waybar-hyprland-workspaces.5.en    
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "warp-on-scroll": false,
+        "format": "{name}: {icon}",
+        "format-icons": {
+            "1": "",
+            "2": "",
+            "3": "",
+            "4": "",
+            "5": "",
+            "6": "",
+            "urgent": "",
+            "active": "",
+            "default": ""
+        },
+        "persistent-workspaces": {
+            "*": [1, 2, 3, 4],      // Keep these open on all monitors
+            "DP-3": [1, 2, 3, 4]    // Keep these open on 1 monitor
+        }
+    },
+
+    // https://github.com/Alexays/Waybar/wiki/Module:-Clock
+    "clock": {
+        "format": "{:%H:%M:%S}",
+        // "timezone": "America/New_York",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "{:%Y-%m-%d}"
+    },
+    
+    "cpu": {
+        "format": " {usage}%",
+        "tooltip": true
+    },
+
+    // https://github.com/Alexays/Waybar/wiki/Module:-Memory
+    "memory": {
+        "format": "Mem: {}%",
+        "tooltip": true,
+        "tooltip-format": "Total used: {used} GB\nFree: {avail} GB\nSwap: {swapPercentage}"
+    },
+
+    "network": {
+        // "interface": "wlp2*", // (Optional) To force the use of this interface
+        "format-wifi": " {essid} ({signalStrength}%)",
+        "format-ethernet": "{ipaddr}/{cidr} 󰊗",
+        "tooltip-format": "{ifname} via {gwaddr} 󰊗",
+        "format-linked": "{ifname} (No IP) 󰊗",
+        "format-disconnected": "Disconnected ⚠",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+    },
+
+    "custom/power": {
+        "format" : "⏻ ",
+		"tooltip": false,
+		"menu": "on-click",
+		"menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
+		"menu-actions": {
+			"shutdown": "shutdown",
+			"reboot": "reboot",
+			"suspend": "systemctl suspend",
+			"hibernate": "systemctl hibernate",
+			"cancel": "shutdown -c"
+		}
+    },
+
+    // https://github.com/Alexays/Waybar/wiki/Module:-MPD
+    "mpd": {
+        "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
+        "format-disconnected": "Disconnected ",
+        "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
+        "unknown-tag": "N/A",
+        "interval": 5,
+        "consume-icons": {
+            "on": " "
+        },
+        "random-icons": {
+            "off": "<span color=\"#f53c3c\"></span> ",
+            "on": " "
+        },
+        "repeat-icons": {
+            "on": " "
+        },
+        "single-icons": {
+            "on": "1 "
+        },
+        "state-icons": {
+            "paused": "",
+            "playing": ""
+        },
+        "tooltip-format": "MPD (connected)",
+        "tooltip-format-disconnected": "MPD (disconnected)"
+    },
+
+    // https://github.com/Alexays/Waybar/wiki/Module:-Bluetooth
+    // TODO on click, open panel to connect to bluetooth objects
+    "bluetooth": {
+    	"format": " {status}",
+    	"format-connected": " {device_alias}",
+    	"format-connected-battery": " {device_alias} {device_battery_percentage}%",
+    	// "format-device-preference": [ "device1", "device2" ], // preference list deciding the displayed device
+    	"tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+    	"tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+    	"tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+    	"tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%"
+    }
+}
