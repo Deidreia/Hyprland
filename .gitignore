@@ -11,6 +11,7 @@
 # Waybar config files
 !waybar/
 !waybar/*
+!waybar/modules/*
 
 # FiSH config files
 !fish/
