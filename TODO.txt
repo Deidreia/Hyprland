@@ -1,0 +1,128 @@
+1. A way to minimize things on the current workspace to make them reappear at a later time
+    1a. A section of open that are running (not shown in a workspace though), maybe at the end of
+the list of workspaces?
+
+2. Waybar
+    2a. Group similar things together in groups (ex. wifi and bluetooth in a connectivity group)
+https://github.com/Vijay-papanaboina/wifi-manager
+    2b. Style.css (colors match desktop background)
+    2c. Music Daemon that's capable of watching audio sources (maybe just common music sources)
+    2d. top x for things using the most CPU
+    2e. audio controls
+    2f. Place to view x amount of old notification
+3. Minegrub
+
+4. When attached to two monitors, figure out what workspaces naturally go where
+    4a. Auto changing configs for switching between number of monitors/resolutions?
+
+Done: 5. FIGURE OUT HOW TO SPAWN ITEMS IN A WORKSPACE ON LAUNCH
+    5a. Figure out how to start in a specific workspace
+
+6. Faster shutdown (why such a long timer, I bet I could beat Microsoft!)
+
+7. Learn nvim
+    7a. Make sure nvchad is installed and configured correctly
+
+8. Fix blurry discord/steam/spotify
+
+DONE: 9. Figure out SSH keys for github on fish.
+    DONE: 9a: Also agora keys for practice
+    DONE: 9b: Make keys persistant
+
+10. Access to the windows partition
+
+Done: 11. Lock screen
+    11a: Match system mode
+    11b: Figure out why the cursor duplicates when booting into hyprland
+    11c: Figure out why I have to type my password twice
+
+12. Fix duplicated mouse cursor that appears from time to time
+
+13. A custom tiling system that's based off of one of the other tiling systems, but puts new
+window where you point your mouse.
+    13a. Maybe just a keybind that moves the current window to where you want to point it.
+
+14. Pick a silly mouse that you can toggle (with a keybind, of course)
+
+DONE: 15. Upload .files to git, for when it's the laptops time to make the jump
+    15a. A script to check/load it automatically (Start up)
+    15a1. A script to upload it automatically (shutdown)
+    15c. Saftey against a computer not having nerd-fonts installed
+    15d. A notification for upload/download
+    15e. Make sure you only perform upload/download if needed
+
+16. Email
+    16a. Maybe just a workspace with email tabs open to switch around
+    16b. Maybe use the tape feed layout on the email workspace! Loop around back to start after
+the last one
+    16c. Auto launch email tabs on start
+    16d. Email Dr. Kreahling about the best way to use the IPC
+
+17. Nano
+    17a: Better mouse scrolling in nano
+    17b: fix control+shift highlighting    
+
+18. Tab on (at least) git fills in directory, not file
+
+19. Some kind of backup system
+    19a. A version that backs up after x amount of user space software updates/installs, and tells 
+you your the installed applications, in the order they were installed, so you can know what 
+happend and when.
+    19b. A version that backs up files every night at midnight (or the next time it's turned on).
+    19c. Step 20 should be benneficial here
+
+20. Move to the main drive, the 2tb gen4 NVMe SSD
+
+21. RGB control
+
+22. A way to open a terminal in the same directory
+
+DONE: 23. Volume control
+    23a. make it look pretty (at a minimum, floating)
+
+24. Maybe make the game workspace a tape feed that can scroll between different launchers
+ex. Steam, battle.net, minecraft
+
+https://www.reddit.com/r/hyprland/comments/1th2stg/quickshell_can_do_some_pretty_insane_things/
+https://github.com/elkowar/eww - Elkowar's Wacky Widgets
+25. Home screen
+    25a: shows widgets with date, time, and something else useful/useful/dumb (maybe a calculator, 
+maybe some random fact)
+    25b:  some cool ass animation
+
+26. Win + P to change display modes (mirrored, extended)
+
+27. Special Window
+    27a: Open firefox automatically, if it's not open in antother tab
+    27b: Close firefox automatically if it opened
+    27c: Put spotify here by default?
+
+
+28. Windows + A (Fewer number of things on waybar)
+    28a: brings up tab full of tabs from side of screen
+        maybe choose a side depending on where the mouse is at?
+    28b: media player
+            can switch between different sources
+            volume control
+    28c: pc performance
+    28d: bluetooth/wifi panels
+    28e: brightness slider
+    28?: waybar button?
+
+29. Menu (hyprlauncher) comes in like an old TV turns on, middle out.
+
+BONUS (In order):
+1. Finish CS 370 prject 3
+2. Finsih CS 352 project 3
+3. Finish CS 370 prject 2
+
+
+What currently feels like the penultimate upgrade (5-26):
+1. Store OS on a nas
+    1a. Able to boot every computer from 1 central OS
+    1b. Saves space on the internal SSD for GAMES
+    1c. Laptop can still have an OS for when it's on the go
+    1d. Gaming machines can have an OS for windows only games
+
+    1:i. How to scale this for 2+ machines without losing track of files? 
+    1:ii. Will I be able to store the whole OS in RAM to avoid network overhead?

@@ -10,8 +10,8 @@
 
 # Waybar config files
 !waybar/
-!waybar/*
-!waybar/modules/*
+!waybar/**
+
 
 # FiSH config files
 !fish/
@@ -28,3 +28,6 @@
 # Swaync (Notifications)
 !swaync/
 !swaync/*
+
+# Things I want to do to customize the OS
+!TODO.txt

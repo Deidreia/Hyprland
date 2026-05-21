@@ -13,8 +13,12 @@ Version: 5-13-26
 
 
 hl.on("hyprland.start", function ()
+    -- My stuff
+    hl.exec_cmd("spotify")  -- Launch spotify
+    hl.exec_cmd("discord")  -- Launch discord
+    hl.exec_cmd("steam")    -- Lanuch Steam
+
     -- QOL
-    hl.exec_cmd("mpd")      -- Music Player Daemon
     hl.exec_cmd("waybar")   -- Status bar
     hl.exec_cmd("swaync")   -- Notification Daemon
 
@@ -23,17 +27,15 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("hyprpaper")        -- Desktop Background
     hl.exec_cmd("hyprsunset")       -- Bluelight filter at night
     hl.exec_cmd("hypridle")         -- Start the Idling daemon to save power
-
-
-    -- My stuff
-    hl.exec_cmd("spotify")  -- Launch spotify
-    hl.exec_cmd("discord")  -- Launch discord
-    hl.exec_cmd("steam")    -- Lanuch Steam
-
+    
     
 end) -- End to the hyprland.start function. DON'T DELETE IT
 
--- Commented out to show syntax, and not use resources
+
+
+
+
+-- Commented out to show syntax, and not use resources everytime a window is opened
 --[[
 -- Even that happens on a window getting opened
 hl.on("window.open", function (window)

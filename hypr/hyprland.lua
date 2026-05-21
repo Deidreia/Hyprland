@@ -9,7 +9,6 @@
 -- Create your files separately and then require them like this:
 -- require("myColors") // myColors needs to be a .lua file
 
-
 -- Send a notification saying that hyprland was reloaded
 hl.notification.create({ 
     text = "Hyprland reloaded", 
@@ -17,6 +16,7 @@ hl.notification.create({
     icon = 5,                  -- (Optional) Icon ID number
     font_size = 13             -- (Optional) Font size
 })
+
 
 ------------------
 ---- MONITORS ----
@@ -232,6 +232,7 @@ hl.config({
         kb_model   = "",
         kb_options = "",
         kb_rules   = "",
+        numlock_by_default = true,
 
         follow_mouse = 1,
 
@@ -335,7 +336,6 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 
 -- Import Custom window rules
 require("window_rules")
-
 
 -- Example window rules that are useful
 
