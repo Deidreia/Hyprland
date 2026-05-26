@@ -10,13 +10,14 @@ https://github.com/Vijay-papanaboina/wifi-manager
     2d. top x for things using the most CPU
     2e. audio controls
     2f. Place to view x amount of old notification
+
 3. Minegrub
 
 4. When attached to two monitors, figure out what workspaces naturally go where
     4a. Auto changing configs for switching between number of monitors/resolutions?
 
 Done: 5. FIGURE OUT HOW TO SPAWN ITEMS IN A WORKSPACE ON LAUNCH
-    5a. Figure out how to start in a specific workspace
+    Done: 5a. Figure out how to start in a specific workspace
 
 6. Faster shutdown (why such a long timer, I bet I could beat Microsoft!)
 
@@ -34,90 +35,92 @@ DONE: 9. Figure out SSH keys for github on fish.
 Done: 11. Lock screen
     11a: Match system mode
     11b: Figure out why the cursor duplicates when booting into hyprland
-    11c: Figure out why I have to type my password twice
+    Done: 11c: Figure out why I have to type my password twice
+    11d: shutdown/restart/sleep buttons
+    11e: Ability to change desktop environment (for normies)
+    11f: Time
 
-12. Fix duplicated mouse cursor that appears from time to time
+12. A custom tiling system that's based off of one of the other tiling systems, but puts new
+window where you point your mouse (horizontal space is sometimes more important than vertical).
+    12a. Maybe just a keybind that moves the current window to where you want to point it.
 
-13. A custom tiling system that's based off of one of the other tiling systems, but puts new
-window where you point your mouse.
-    13a. Maybe just a keybind that moves the current window to where you want to point it.
+13. Pick a silly mouse that you can toggle (with a keybind, of course)
 
-14. Pick a silly mouse that you can toggle (with a keybind, of course)
+DONE: 14. Upload .files to git, for when it's the laptops time to make the jump
+    14a. A script to check/load it automatically (Start up)
+    14a1. A script to upload it automatically (shutdown)
+    14c. Saftey against a computer not having nerd-fonts installed?
+    14d. A notification for upload/download
+    14e. Make sure you only perform upload/download if needed
 
-DONE: 15. Upload .files to git, for when it's the laptops time to make the jump
-    15a. A script to check/load it automatically (Start up)
-    15a1. A script to upload it automatically (shutdown)
-    15c. Saftey against a computer not having nerd-fonts installed
-    15d. A notification for upload/download
-    15e. Make sure you only perform upload/download if needed
-
-16. Email
-    16a. Maybe just a workspace with email tabs open to switch around
-    16b. Maybe use the tape feed layout on the email workspace! Loop around back to start after
+15. Email
+    15a. Maybe just a workspace with email tabs open to switch around
+    15b. Maybe use the tape feed layout on the email workspace! Loop around back to start after
 the last one
-    16c. Auto launch email tabs on start
-    16d. Email Dr. Kreahling about the best way to use the IPC
+    15c. Auto launch email tabs on start
+    15d. Email Dr. Kreahling about the best way to use the IPC
 
-17. Nano
-    17a: Better mouse scrolling in nano
-    17b: fix control+shift highlighting    
+16. Nano
+    16a: Better mouse scrolling in nano
+    16b: fix control+shift highlighting
 
-18. Tab on (at least) git fills in directory, not file
+17. Tab on (at least) git fills in directory, not file
 
-19. Some kind of backup system
-    19a. A version that backs up after x amount of user space software updates/installs, and tells 
+18. Some kind of backup system
+    18a. A version that backs up after x amount of user space software updates/installs, and tells 
 you your the installed applications, in the order they were installed, so you can know what 
 happend and when.
-    19b. A version that backs up files every night at midnight (or the next time it's turned on).
-    19c. Step 20 should be benneficial here
+    18b. A version that backs up files every night at midnight (or the next time it's turned on).
+    18c. Step 20 should be benneficial here
 
-20. Move to the main drive, the 2tb gen4 NVMe SSD
+19. Move to the main drive, the 2tb gen4 NVMe SSD
 
-21. RGB control
+20. RGB control
+    20a. Autostart
 
-22. A way to open a terminal in the same directory
+21. A way to open a terminal in the same directory
 
-DONE: 23. Volume control
-    23a. make it look pretty (at a minimum, floating)
+DONE: 22. Volume control
+    22a. make it look pretty (at a minimum, floating)
 
-24. Maybe make the game workspace a tape feed that can scroll between different launchers
+23. Maybe make the game workspace a tape feed that can scroll between different game launchers
 ex. Steam, battle.net, minecraft
 
 https://www.reddit.com/r/hyprland/comments/1th2stg/quickshell_can_do_some_pretty_insane_things/
 https://github.com/elkowar/eww - Elkowar's Wacky Widgets
-25. Home screen
-    25a: shows widgets with date, time, and something else useful/useful/dumb (maybe a calculator, 
-maybe some random fact)
-    25b:  some cool ass animation
+24. Home screen
+    24a: shows widgets with date, time, and something else cool/useful/dumb (maybe a calculator, 
+maybe some random fact, etc)
+    24b:  some cool ass animation
 
-26. Win + P to change display modes (mirrored, extended)
+25. Win + P to change display modes like in windows (mirrored, extended)
 
-27. Special Window
-    27a: Open firefox automatically, if it's not open in antother tab
-    27b: Close firefox automatically if it opened
-    27c: Put spotify here by default?
+26. Special Window
+    26a: Open firefox automatically on first open, if it's not open in antother tab
+    26b: Put spotify here by default?
 
-
-28. Windows + A (Fewer number of things on waybar)
-    28a: brings up tab full of tabs from side of screen
+27. Windows + A (Fewer number of things on waybar)
+    27a: brings up tab full of tabs from side of screen
         maybe choose a side depending on where the mouse is at?
-    28b: media player
+    27b: media player
             can switch between different sources
             volume control
-    28c: pc performance
-    28d: bluetooth/wifi panels
-    28e: brightness slider
-    28?: waybar button?
+    27c: pc performance
+    27d: bluetooth/wifi panels
+    27e: brightness slider
+    27?: waybar button?
 
-29. Menu (hyprlauncher) comes in like an old TV turns on, middle out.
+28. Menu (hyprlauncher) comes in like an old TV turns on, middle out.
 
-30. Don't show terminal launch if the terminal is below a certain resolution/size.
+29. Don't show terminal launch picture/info if the terminal is below a certain resolution/size.
 
-31. A place to just dump an image to change the wallpaper
-    31a. Automatically archive it in a place where all other backgrounds have been used, with a 
+30. A place to just dump an image to change the wallpaper
+    30a. Automatically archive it in a place where all other backgrounds have been used, with a 
 random or a user set name.
 
-32. A history of x amount of closed things that can be reopened with a keybind.
+31. A history of x amount of closed things that can be reopened with a keybind.
+
+Done: 32. Autoclose a program after it loses focus
 
 BONUS (In order):
 1. Finish CS 370 prject 3

@@ -15,19 +15,19 @@
 
 # FiSH config files
 !fish/
-!fish/*
+!fish/**
 
 # Fastfetch config files
 !fastfetch/
-!fastfetch/*
+!fastfetch/**
 
 # Kitty Terminal
 !kitty/
-!kitty/*
+!kitty/**
 
 # Swaync (Notifications)
 !swaync/
-!swaync/*
+!swaync/**
 
 # Things I want to do to customize the OS
 !TODO.txt
