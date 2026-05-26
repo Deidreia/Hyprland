@@ -28,12 +28,14 @@ hl.window_rule({
         title = "Volume Control"
     },
     float = true,
-    --20 is gap out, 33 is waybar height
-    move = { "monitor_w - window_w - 20 ", "(monitor_h / window_h)" },
-    focus_on_activate = true,    
+    -- 20 is gap out (gap between window and monitor border), 33 is waybar height
+    move = { "monitor_w - window_w - 20 ", "(monitor_h / window_h) + 33 + 20" },
+    no_initial_focus = true,
 })
 
--- Add different applications to different places depending on how many monitors are connected
+--[[
+--Add different applications to different places depending on how many monitors are connected
+]]
 local monitors = hl.get_monitors()  -- Get a list of monitors                                    
 local num_monitors = #monitors      -- Get the number of monitors from the list                  
 
@@ -56,39 +58,20 @@ else
 end
 
 
+
 --[[
 -- This section is for killing specific windows if they've lost focus
+]]
 hl.on("window.active", function(window)
-    hl.exec_cmd("fish -c ~.config/hypr/close_after_focus_loss.sh")
+    -- hl.notification.create({ text = "Window focused: " .. window.title, timeout = 2000 })
 
-
-    local activated = false
-    local app_to_kill = "Nothing"
-
+    -- Volume Control panel for waybar
     if window.title == "Volume Control" then
-        activated = true
-        app_to_kill = window.title
-    end
-
-[
-    hl.notification.create({ text = "App to kill: " .. app_to_kill, duration = 3000, icon = 5 })
-
-    if activated == true then
-        hl.notification.create({ text = "activated: true", duration = 3000, icon = 5 })
-    else
-        hl.notification.create({ text = "activated: false", duration = 3000, icon = 5 })
-    end
-
-
-    -- Check to make sure the current window isn't one of the ones you want to kill
-    if window.title == app_to_kill and focus == false then
-        -- Check to see if what you want to kill is running
-        --hl.notification.create({ text = "active window" .. window.title, duration = 3000, icon = 5 })
-        --hl.dispatch(hl.dsp.window.close("org.pulseaudio.pavucontrol"))
-        
-    end
+        -- Don't forget escape characters, `\`
+        hl.exec_cmd("fish -c \"/home/dannyf/.config/hypr/scripts/kill_after_focus_loss 'Volume Control'\"")
+    end    
 
 end)
 
-]]
+
 

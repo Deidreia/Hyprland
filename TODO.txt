@@ -111,6 +111,14 @@ maybe some random fact)
 
 29. Menu (hyprlauncher) comes in like an old TV turns on, middle out.
 
+30. Don't show terminal launch if the terminal is below a certain resolution/size.
+
+31. A place to just dump an image to change the wallpaper
+    31a. Automatically archive it in a place where all other backgrounds have been used, with a 
+random or a user set name.
+
+32. A history of x amount of closed things that can be reopened with a keybind.
+
 BONUS (In order):
 1. Finish CS 370 prject 3
 2. Finsih CS 352 project 3
