@@ -6,7 +6,7 @@
 
 # Hyprland config files
 !hypr/
-!hypr/*
+!hypr/**
 
 # Waybar config files
 !waybar/
