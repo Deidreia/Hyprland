@@ -4,12 +4,32 @@
  - This section is all of the programs that have custom rules
 ]]
 
--- Steam
+-- Steam (Main)
 hl.window_rule({
   match = {
     class = "steam"
   },
   workspace = "3 silent"
+})
+
+-- Steam (Friends)
+hl.window_rule({
+  match = {
+    class = "steam",
+    title = "Friends List"
+  },
+  workspace = "3 silent",
+  float = true,
+})
+
+-- Steam (Settings)
+hl.window_rule({
+  match = {
+    class = "steam",
+    title = "Steam Settings"
+  },
+  workspace = "3 silent",
+  float = true,
 })
 
 -- Spotify
