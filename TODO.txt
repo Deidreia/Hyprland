@@ -122,6 +122,12 @@ random or a user set name.
 
 Done: 32. Autoclose a program after it loses focus
 
+33. Launch games in a new workspace
+
+34. Game workspace
+    Done: 34a. Launch game in a new workspace an auto jump to it
+    34b. Switch to previous workspace once game is closed
+
 BONUS (In order):
 1. Finish CS 370 prject 3
 2. Finsih CS 352 project 3

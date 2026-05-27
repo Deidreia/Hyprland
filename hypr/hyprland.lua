@@ -274,6 +274,8 @@ hl.bind("SUPER + SUPER_R", hl.dsp.exec_cmd(menu)) -- R Windows to launch applica
 hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m window")) -- Take a screenshot of a window
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m region")) -- Take a screenshot of an area defined by the mouse
 
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("firefox -private-window"))
+
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())

@@ -7,30 +7,43 @@
 -- Steam (Main)
 hl.window_rule({
   match = {
+    class = "steam",
+    title = "steam"
+  },
+  workspace = "3 silent",
+  float = false
+})
+
+-- Steam (Sub-windows)
+hl.window_rule({
+  match = {
     class = "steam"
   },
-  workspace = "3 silent"
+  workspace = "3 silent",
+  float = true,
+  move = { "cursor_x", "cursor_y" }
 })
 
--- Steam (Friends)
+-- Steam (Friends list)
 hl.window_rule({
   match = {
     class = "steam",
-    title = "Friends List"
+    title = "Friends List",
   },
   workspace = "3 silent",
   float = true,
+  move = { "monitor_w - window_w - 20", "window_h - 75" }
 })
 
--- Steam (Settings)
+-- Steam (Games)
 hl.window_rule({
-  match = {
-    class = "steam",
-    title = "Steam Settings"
-  },
-  workspace = "3 silent",
-  float = true,
+    match = {
+        class = "steam_app_[0-9]+"
+    },
+    workspace = "5",
+    
 })
+
 
 -- Spotify
 hl.window_rule({
@@ -80,16 +93,15 @@ end
 
 
 --[[
--- This section is for killing specific windows if they've lost focus
+-- This section is for when certain windows come into or go out of focus
+-- Don't forget escape characters, `\`
 ]]
 hl.on("window.active", function(window)
-    -- hl.notification.create({ text = "Window focused: " .. window.title, timeout = 2000 })
 
-    -- Volume Control panel for waybar
+    -- Kill the Volume Control panel for waybar after focus loss
     if window.title == "Volume Control" then
-        -- Don't forget escape characters, `\`
         hl.exec_cmd("fish -c \"/home/dannyf/.config/hypr/scripts/kill_after_focus_loss 'Volume Control'\"")
-    end    
+    end
 
 end)
 
