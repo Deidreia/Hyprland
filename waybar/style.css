@@ -1,13 +1,45 @@
-/* The main bar window */
-window#waybar {
-    background-color: rgba(00, 00, 00, 00); /* Semi-transparent dark grey */
-    /* border-bottom: 3px solid rgba(100, 114, 125, 0.5); */
-    /* Text color */
-    color: #ffffff; 
-    transition-property: background-color;
-    transition-duration: .5s;
+/*
+    Default Values
+*/
+@define-color cerulean rgba(0, 123, 167, .75);
+@define-color lime rgba(137, 243, 54, 1);
+
+
+/*
+    Waybar Itself
+*/
+#waybar {
+    background-color: rgba(00, 00, 00, 0);
+/*    border-bottom: 3px solid rgba(100, 114, 125, 0.5);*/
+
+    /* GLOBAL Text data */
+    color: #ffffff;
+/*    font-family: "Fira Code";*/
+    font-size: 14px;
 }
 
+
+/* 
+    Hyprland Workspace
+*/
+#workspaces {
+    background-color: @cerulean;
+    border-radius: 15px;
+    margin: 5px;    
+}
+
+#workspaces button.active {
+/*    background-color: #26A65B;*/
+/*    color: rgba(173, 235, 131, 1);mint green*/
+    color: @lime;
+    
+}
+
+/* Active window */
+#window {
+    background-color: @cerulean;
+    border-radius: 15px;
+}
 
 
 #pulseaudio:hover {

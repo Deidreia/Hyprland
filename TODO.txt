@@ -128,6 +128,16 @@ Done: 32. Autoclose a program after it loses focus
     Done: 34a. Launch game in a new workspace an auto jump to it
     34b. Switch to previous workspace once game is closed
 
+35. Keybind (maybe SUPER + workspace1 + workspace2) merges workspaces together
+    35a. Finds the average between the two, that's the new workspace name, disapear the original
+two, but don't kill them.
+    35b. Keybind to undo and split either by:
+        what was originally where it was
+                    OR
+        left side of screen go to the left workspace, and vice versa.
+
+36. Color picker sends a notification that shows both hex and decimal values for the color
+
 BONUS (In order):
 1. Finish CS 370 prject 3
 2. Finsih CS 352 project 3

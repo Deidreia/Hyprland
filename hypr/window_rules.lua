@@ -3,24 +3,39 @@
 --[[
  - This section is all of the programs that have custom rules
 ]]
-
 -- Steam (Main)
-hl.window_rule({
-  match = {
-    class = "steam",
-    title = "steam"
-  },
-  workspace = "3 silent",
-  float = false
-})
-
--- Steam (Sub-windows)
 hl.window_rule({
   match = {
     class = "steam"
   },
-  workspace = "3 silent",
-  float = true,
+  workspace = "2 silent",
+})
+
+
+-- Steam (Main 2); The updater doesn't have a class?
+hl.window_rule({
+  match = {
+    title = "Steam"
+  },
+  workspace = "2 silent",
+})
+
+-- Steam (Everything else)
+hl.window_rule({
+    match = {
+        class = "steam",
+        title = "negative:steam"
+    },
+    float = true,
+    move = { "cursor_x", "monitor_h / 2" }
+})
+
+-- Steam (Settings)
+hl.window_rule({
+  match = {
+    class = "steam",
+    title = "Steam Settings"
+  },
   move = { "cursor_x", "cursor_y" }
 })
 
@@ -30,9 +45,7 @@ hl.window_rule({
     class = "steam",
     title = "Friends List",
   },
-  workspace = "3 silent",
-  float = true,
-  move = { "monitor_w - window_w - 20", "window_h - 75" }
+  move = { "cursor_x - window_w", "cursor_y - window_h" }
 })
 
 -- Steam (Games)
@@ -40,8 +53,7 @@ hl.window_rule({
     match = {
         class = "steam_app_[0-9]+"
     },
-    workspace = "5",
-    
+    workspace = "0",
 })
 
 
@@ -50,7 +62,7 @@ hl.window_rule({
   match = {
     class = "Spotify"
   },
-  workspace = "4 silent"
+  workspace = "3 silent"
 })
 
 
@@ -66,8 +78,28 @@ hl.window_rule({
     no_initial_focus = true,
 })
 
+-- Calculator
+hl.window_rule({
+    match = {
+        title = "KCalc"
+    },
+    float = true,
+    move = { "cursor_x - (window_w / 2)", "cursor_y / 2" },
+})
+
+
+-- Every preconfigured floating window
+hl.window_rule({
+    match = {
+        title = "[a-zA-A0-9]+"
+    },
+    float = true,
+    move = { "cursor_x - (window_w / 2)", "cursor_y / 2" },
+})
+
+
 --[[
---Add different applications to different places depending on how many monitors are connected
+ - Add different applications to different places depending on how many monitors are connected
 ]]
 local monitors = hl.get_monitors()  -- Get a list of monitors                                    
 local num_monitors = #monitors      -- Get the number of monitors from the list                  
@@ -79,22 +111,22 @@ if num_monitors == 0 then
       match = {
         class = "discord"
       },
-      workspace = "4 silent"
+      workspace = "3 silent"
     })
 else
     hl.window_rule({
       match = {
         class = "discord"
       },
-      workspace = "5 silent"
+      workspace = "4 silent"
     })
 end
 
 
 
 --[[
--- This section is for when certain windows come into or go out of focus
--- Don't forget escape characters, `\`
+ - This section is for when certain windows come into or go out of focus
+ - Don't forget escape characters, `\`
 ]]
 hl.on("window.active", function(window)
 

@@ -6,7 +6,7 @@
 /**
  * Options
  **/
-    "height": 33, // Waybar height (to be removed for auto height)
+    "height": 38, // Waybar height (to be removed for auto height)
     // "width": 1280, // Waybar width
     "spacing": 4, // Gaps between modules (4px)
 
@@ -36,39 +36,44 @@
 
 
 /**
+ * Groupings
+ **/
+
+
+
+/**
  * Module configuration/options
  * ------------------------------------------------------------------------------------------------
  * If configuration options exist (and I've configured them), there will be a comment with 
  * a link on where to where that info came from, directly above each JS object.
  **/ 
 
+    // Extra icons: 
     // https://man.archlinux.org/man/extra/waybar/waybar-hyprland-workspaces.5.en    
     "hyprland/workspaces": {
         "on-click": "activate",
         "disable-scroll": true,
         "all-outputs": true,
         "warp-on-scroll": false,
-        "format": "{name}: {icon}",
+        "format": "{icon}",
         "format-icons": {
             "1": "",
-            "2": "",
-            "3": "",
-            "4": "",
-            "5": "",
-            "6": "",
-            "urgent": "",
-            "active": "",
-            "default": ""
+            "2": "",
+            "3": "",
+            "4": "",
+            "urgent": "!",
+            //"active": "",
+            "default": ""
         },
         "persistent-workspaces": {
-            "*": [1, 2, 3, 4],      // Keep these open on all monitors
-            "DP-3": [1, 2, 3, 4]    // Keep these open on 1 monitor
+            "*": [1, 2, 3, 4, 5],      // Keep these open on all monitors
+            "DP-3": [1, 2, 3, 4]    // Keep these open on 1 monitor, DP-3
         }
     },
 
     // https://github.com/Alexays/Waybar/wiki/Module:-Clock
     "clock": {
-        "format": "{:%H:%M:%S}",
+        "format": "{:%H:%M}",
         // "timezone": "America/New_York",
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
         "format-alt": "{:%Y-%m-%d}"

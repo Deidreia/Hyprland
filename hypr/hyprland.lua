@@ -263,6 +263,7 @@ hl.device({
 ---------------------
 -- Sets "Windows" key as main modifier
 local mainMod = "SUPER"
+local mms = "SUPER + SHIFT "
 
 -- Custom keybinds
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock")) -- Lock the PC
@@ -275,6 +276,8 @@ hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m window")) -- Take a screenshot of 
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m region")) -- Take a screenshot of an area defined by the mouse
 
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("firefox -private-window"))
+
+hl.bind(mms .. "+ Print", hl.dsp.exec_cmd("hyprpicker"))
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))

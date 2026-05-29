@@ -17,6 +17,7 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("spotify")  -- Launch spotify
     hl.exec_cmd("discord")  -- Launch discord
     hl.exec_cmd("steam")    -- Lanuch Steam
+    -- Email
 
     -- QOL
     hl.exec_cmd("waybar")   -- Status bar
@@ -26,8 +27,7 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("hyprpolkitagent")  -- Authentication Daemon
     hl.exec_cmd("hyprpaper")        -- Desktop Background
     hl.exec_cmd("hyprsunset")       -- Bluelight filter at night
-    hl.exec_cmd("hypridle")         -- Start the Idling daemon to save power
-    
+    hl.exec_cmd("hypridle")         -- Start the Idling daemon to save power    
     
 end) -- End to the hyprland.start function. DON'T DELETE IT
 
