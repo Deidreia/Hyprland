@@ -188,10 +188,17 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "
 --     rounding    = 0,
 -- })
 
+
+
+
+----------------------
+--- LAYOUT MANAGER ---
+----------------------
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
 hl.config({
     dwindle = {
-        preserve_split = true, -- You probably want this
+        preserve_split = false, -- You probably want this
+        smart_split = true, -- Split where the mouse points
     },
 })
 
@@ -199,13 +206,6 @@ hl.config({
 hl.config({
     master = {
         new_status = "master",
-    },
-})
-
--- See https://wiki.hypr.land/Configuring/Layouts/Scrolling-Layout/ for more
-hl.config({
-    scrolling = {
-        fullscreen_on_one_column = true,
     },
 })
 
@@ -341,6 +341,9 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 
 -- Import Custom window rules
 require("window_rules")
+
+-- Import custom workspace rules
+require("workspace_rules")
 
 -- Example window rules that are useful
 

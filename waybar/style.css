@@ -1,8 +1,19 @@
 /*
+    This file is the css styling for waybar, it style components follow the direction that things
+    appear in from left to right.
+*/
+
+
+
+
+/*
     Default Values
 */
 @define-color cerulean rgba(0, 123, 167, .75);
 @define-color lime rgba(137, 243, 54, 1);
+
+
+
 
 
 /*
@@ -19,9 +30,13 @@
 }
 
 
+
+
+
 /* 
-    Hyprland Workspace
+    Left side of screen
 */
+/* Hyprland workspaces */
 #workspaces {
     background-color: @cerulean;
     border-radius: 15px;
@@ -31,19 +46,54 @@
 #workspaces button.active {
 /*    background-color: #26A65B;*/
 /*    color: rgba(173, 235, 131, 1);mint green*/
-    color: @lime;
-    
+    color: @lime;    
 }
+
+
+/* Music on left side of screen*/
+#custom-media {
+    background-color: rgba(12, 63, 3, .75);
+    border-radius: 15px;
+    
+    color: white;
+}
+
+
+
+
+
+/*
+    Middle of screen
+*/
 
 /* Active window */
 #window {
-    background-color: @cerulean;
+    background-color: #2f191d;
     border-radius: 15px;
 }
 
+
+
+
+
+/*
+    Right of screen
+*/
+
+/* Pulse audio */
+#pulseaudio {
+    background-color: #6e3b20;
+    border-radius: 15px;
+}
 
 #pulseaudio:hover {
     background-color: #a37800;
 }
 
 
+
+
+#custom-power {
+    background-color: black;
+    
+}

@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "axios": "^1.16.1",
+    "geoip-lite": "^2.0.2",
+    "node-geocoder": "^4.4.1",
+    "public-ip": "^8.0.0",
+    "save": "^2.9.0"
+  }
+}

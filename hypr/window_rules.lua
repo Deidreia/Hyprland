@@ -6,9 +6,10 @@
 -- Steam (Main)
 hl.window_rule({
   match = {
-    class = "steam"
+    class = "steam",
   },
   workspace = "2 silent",
+  float = false,
 })
 
 
@@ -20,15 +21,17 @@ hl.window_rule({
   workspace = "2 silent",
 })
 
+
 -- Steam (Everything else)
 hl.window_rule({
     match = {
         class = "steam",
-        title = "negative:steam"
+        title = "negative:Steam"
     },
     float = true,
     move = { "cursor_x", "monitor_h / 2" }
 })
+
 
 -- Steam (Settings)
 hl.window_rule({
@@ -39,6 +42,7 @@ hl.window_rule({
   move = { "cursor_x", "cursor_y" }
 })
 
+
 -- Steam (Friends list)
 hl.window_rule({
   match = {
@@ -48,12 +52,13 @@ hl.window_rule({
   move = { "cursor_x - window_w", "cursor_y - window_h" }
 })
 
+
 -- Steam (Games)
 hl.window_rule({
     match = {
         class = "steam_app_[0-9]+"
     },
-    workspace = "0",
+    workspace = "10",
 })
 
 
@@ -76,7 +81,9 @@ hl.window_rule({
     -- 20 is gap out (gap between window and monitor border), 33 is waybar height
     move = { "monitor_w - window_w - 20 ", "(monitor_h / window_h) + 33 + 20" },
     no_initial_focus = true,
+    pin = true,
 })
+
 
 -- Calculator
 hl.window_rule({
@@ -89,6 +96,8 @@ hl.window_rule({
 
 
 -- Every preconfigured floating window
+--[[
+-- This actually applies to EVERY window, it seems
 hl.window_rule({
     match = {
         title = "[a-zA-A0-9]+"
