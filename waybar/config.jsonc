@@ -6,7 +6,7 @@
 /**
  * Options
  **/
-    "height": 38, // Waybar height (to be removed for auto height)
+    //"height": 38, // Waybar height (to be removed for auto height)
     // "width": 1280, // Waybar width
     "spacing": 4, // Gaps between modules (4px)
 
@@ -26,10 +26,8 @@
     
     "modules-right": [
         "pulseaudio",
-        "network",
-        "bluetooth",
-        "cpu",
-        "memory",
+        "group/networking",
+        "group/hardware",
         "clock",
         "custom/power"
     ],
@@ -38,7 +36,21 @@
 /**
  * Groupings
  **/
+    "group/networking": {
+        "orientation": "horizontal",
+        "modules": [
+            "network",
+            "bluetooth",
+        ]
+    },
 
+    "group/hardware": {
+        "orientation": "horizontal",
+        "modules": [
+            "cpu",
+            "memory",
+        ]
+    },
 
 
 /**
@@ -68,81 +80,32 @@
             "default": ""
         },
         "persistent-workspaces": {
-            "*": [1, 2, 3, 4, 5],      // Keep these open on all monitors
+            "*": [1, 2, 3, 4],      // Keep these open on all monitors
             "DP-3": [1, 2, 3, 4]    // Keep these open on 1 monitor, DP-3
         }
     },
 
-    // https://github.com/Alexays/Waybar/wiki/Module:-Clock
-    "clock": {
-        "format": "{:%H:%M}",
-        // "timezone": "America/New_York",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-        "format-alt": "{:%Y-%m-%d}"
-    },
-    
-    "cpu": {
-        "format": " {usage}%",
-        "tooltip": true
+    // Custom icons
+    //"spotify": "",
+    // "default": "🎜",
+    "custom/media": {
+        "format": "{icon} {text}",
+        "return-type": "json",
+        "max-length": 40,
+        "format-icons": {
+        },
+        "on-click": "kitty",
+        "escape": true,
+        "exec": "$HOME/.config/waybar/modules/mediaplayer.py 2> /dev/null" // Script in resources folder
+        //"exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
     },
 
-    // https://github.com/Alexays/Waybar/wiki/Module:-Memory
-    "memory": {
-        "format": "Mem: {}%",
-        "tooltip": true,
-        "tooltip-format": "Total used: {used} GB\nFree: {avail} GB\nSwap: {swapPercentage}"
-    },
 
-    "network": {
-        // "interface": "wlp2*", // (Optional) To force the use of this interface
-        "format-wifi": " {essid} ({signalStrength}%)",
-        "format-ethernet": "{ipaddr}/{cidr} 󰊗",
-        "tooltip-format": "{ifname} via {gwaddr} 󰊗",
-        "format-linked": "{ifname} (No IP) 󰊗",
-        "format-disconnected": "Disconnected ⚠",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}"
-    },
 
-    // https://github.com/Alexays/Waybar/wiki/Module:-MPD
-    "mpd": {
-        "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
-        "format-disconnected": "Disconnected ",
-        "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
-        "unknown-tag": "N/A",
-        "interval": 5,
-        "consume-icons": {
-            "on": " "
-        },
-        "random-icons": {
-            "off": "<span color=\"#f53c3c\"></span> ",
-            "on": " "
-        },
-        "repeat-icons": {
-            "on": " "
-        },
-        "single-icons": {
-            "on": "1 "
-        },
-        "state-icons": {
-            "paused": "",
-            "playing": ""
-        },
-        "tooltip-format": "MPD (connected)",
-        "tooltip-format-disconnected": "MPD (disconnected)"
-    },
+    // TODO
+    // https://man.archlinux.org/man/waybar-hyprland-window.5.en
 
-    // https://github.com/Alexays/Waybar/wiki/Module:-Bluetooth
-    // TODO on click, open panel to connect to bluetooth objects
-    "bluetooth": {
-        "format": " {status}",
-        "format-connected": " {device_alias}",
-        "format-connected-battery": " {device_alias} {device_battery_percentage}%",
-        // "format-device-preference": [ "device1", "device2" ], // preference list deciding the displayed device
-        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
-        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
-        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-        "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%"
-    },
+
 
     "pulseaudio": {
         "scroll-step": 1, // %, can be a float
@@ -164,6 +127,49 @@
         "on-click": "pavucontrol"
     },
 
+    "network": {
+        // "interface": "wlp2*", // (Optional) To force the use of this interface
+        "format-wifi": "  {essid} ({signalStrength}%)",
+        "format-ethernet": "{ipaddr}/{cidr} 󰊗",
+        "tooltip-format": "{ifname} via {gwaddr} 󰊗",
+        "format-linked": "{ifname} (No IP) 󰊗",
+        "format-disconnected": "Disconnected ⚠",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+    },
+
+    // https://github.com/Alexays/Waybar/wiki/Module:-Bluetooth
+    // TODO on click, open panel to connect to bluetooth objects
+    "bluetooth": {
+        "format": "  {status}",
+        "format-connected": " {device_alias}",
+        "format-connected-battery": " {device_alias} {device_battery_percentage}%",
+        // "format-device-preference": [ "device1", "device2" ], // preference list deciding the displayed device
+        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%"
+    },
+    
+    "cpu": {
+        "format": " {usage}%",
+        "tooltip": true
+    },
+
+    // https://github.com/Alexays/Waybar/wiki/Module:-Memory
+    "memory": {
+        "format": " Mem: {}%",
+        "tooltip": true,
+        "tooltip-format": "Total used: {used} GB\nFree: {avail} GB\nSwap: {swapPercentage}"
+    },
+
+    // https://github.com/Alexays/Waybar/wiki/Module:-Clock
+    "clock": {
+        "format": "{:%H:%M}",
+        // "timezone": "America/New_York",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "{:%Y-%m-%d}"
+    },
+    
     "custom/power": {
         "format" : "⏻ ",
 		"tooltip": false,
@@ -176,21 +182,5 @@
 			"hibernate": "systemctl hibernate",
 			"cancel": "shutdown -c"
 		}
-    },
-
-    // Custom icons
-    //"spotify": "",
-    // "default": "🎜",
-    "custom/media": {
-        "format": "{icon} {text}",
-        "return-type": "json",
-        "max-length": 40,
-        "format-icons": {
-            
-            
-        },
-        "escape": true,
-        "exec": "$HOME/.config/waybar/modules/mediaplayer.py 2> /dev/null" // Script in resources folder
-        //"exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
     },
 }

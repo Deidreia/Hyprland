@@ -11,6 +11,8 @@ end)
 Version: 5-13-26
 ]]
 
+-- Enable hyprpolkitagent
+--systemctl --user start hyprpolkitagent
 
 hl.on("hyprland.start", function ()
     -- My stuff

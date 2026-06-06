@@ -12,6 +12,15 @@
 @define-color cerulean rgba(0, 123, 167, .75);
 @define-color lime rgba(137, 243, 54, 1);
 
+/*
+    Animations
+*/
+@keyframes myAnimation {
+  0%   {background-color: red;}
+  25%  {background-color: yellow;}
+  50%  {background-color: blue;}
+  100% {background-color: green;}
+}
 
 
 
@@ -29,7 +38,19 @@
     font-size: 14px;
 }
 
+.modules-left {
+    background-color: black;
+    border-radius: 50px;
+    margin: 5px;
+}
 
+.modules-right {
+    background-color: rgba(145, 142, 133, 0.55);
+    border-radius: 50px;
+    margin: 5px;
+    animation-name: myAnimation;
+    animation-duration: 4s;
+}
 
 
 
@@ -40,21 +61,23 @@
 #workspaces {
     background-color: @cerulean;
     border-radius: 15px;
-    margin: 5px;    
+    margin: 5px;
 }
 
 #workspaces button.active {
-/*    background-color: #26A65B;*/
-/*    color: rgba(173, 235, 131, 1);mint green*/
     color: @lime;    
 }
 
+#workspaces button:hover {
+    /* color: rgba(166, 35, 28, 1); */
+    /* box-shadow: 5px 5px #08457e; */
+}
 
 /* Music on left side of screen*/
 #custom-media {
     background-color: rgba(12, 63, 3, .75);
     border-radius: 15px;
-    
+    margin: 5px;
     color: white;
 }
 
@@ -63,13 +86,14 @@
 
 
 /*
-    Middle of screen
+    Middle side of screen
 */
 
 /* Active window */
 #window {
     background-color: #2f191d;
     border-radius: 15px;
+    margin: 5px;
 }
 
 
@@ -77,23 +101,37 @@
 
 
 /*
-    Right of screen
+    Right side of screen
 */
 
 /* Pulse audio */
 #pulseaudio {
     background-color: #6e3b20;
     border-radius: 15px;
+    margin: 5px;
 }
 
 #pulseaudio:hover {
     background-color: #a37800;
 }
 
+/* For the networking group in waybar */
+#networking {
+    background-color: rgba(255, 0, 0, .75);
+    border-radius: 15px;
+    margin: 5px;
+}
 
+/* For the hardware group in waybar */
+#hardware {
+    background-color: rgba(0, 150, 0, .75);;
+    border-radius: 15px;
+    margin: 5px;
+}
 
 
 #custom-power {
     background-color: black;
-    
+    border-radius: 15px;
+    margin: 5px;
 }
