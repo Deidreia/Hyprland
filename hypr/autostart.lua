@@ -29,7 +29,8 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("hyprpolkitagent")  -- Authentication Daemon
     hl.exec_cmd("hyprpaper")        -- Desktop Background
     hl.exec_cmd("hyprsunset")       -- Bluelight filter at night
-    hl.exec_cmd("hypridle")         -- Start the Idling daemon to save power    
+    hl.exec_cmd("hypridle")         -- Start the Idling daemon to save power
+    hl.exec_cmd("hyprpolkitagent")  -- Polkit agent for GUI applications
     
 end) -- End to the hyprland.start function. DON'T DELETE IT
 

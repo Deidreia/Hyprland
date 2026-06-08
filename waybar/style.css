@@ -69,7 +69,7 @@
 }
 
 #workspaces button.urgent {
-    color: red;
+    color: #8b0000;
 }
 
 #workspaces button:hover {
