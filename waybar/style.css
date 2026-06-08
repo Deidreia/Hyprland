@@ -68,6 +68,10 @@
     color: @lime;    
 }
 
+#workspaces button.urgent {
+    color: red;
+}
+
 #workspaces button:hover {
     /* color: rgba(166, 35, 28, 1); */
     /* box-shadow: 5px 5px #08457e; */

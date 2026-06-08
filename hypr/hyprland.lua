@@ -194,14 +194,6 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "
 ----------------------
 --- LAYOUT MANAGER ---
 ----------------------
--- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
-hl.config({
-    dwindle = {
-        preserve_split = false, -- You probably want this
-        smart_split = true, -- Split where the mouse points
-    },
-})
-
 -- See https://wiki.hypr.land/Configuring/Layouts/Master-Layout/ for more
 hl.config({
     master = {
