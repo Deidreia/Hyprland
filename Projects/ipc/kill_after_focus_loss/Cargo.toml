@@ -1,0 +1,12 @@
+[package]
+name = "kill_after_focus_loss"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+comms = { path = "../comms" }
+
+
+[[bin]]
+name = "kill_after_focus_loss"
+path = "src/kill_after_focus_loss.rs"

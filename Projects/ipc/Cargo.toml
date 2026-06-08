@@ -1,0 +1,19 @@
+[[bin]]
+name = "comms"
+path = "comms/src/comms.rs"
+
+[[bin]]
+name = "cyclic_window_scrolling"
+path = "cyclic_window_scrolling/src/cyclic_window_scrolling.rs"
+
+[[bin]]
+name = "kill_after_focus_loss"
+path = "kill_after_focus_loss/src/kill_after_focus_loss.rs"
+
+[package]
+name = "IPC"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+comms = { path = "../comms" }
