@@ -1,10 +1,13 @@
 use std::env;
 use std::io::{BufRead, BufReader};
 use std::net::Shutdown;
+use std::io::Error;
 use std::process;
 
 // My crates
 use comms;
+
+
 
 // TODO return a result to reduce matching/expect
 fn main() {
@@ -37,9 +40,9 @@ fn main() {
 ///
 /// Returns:
 /// A Result containing either an empty tuple indicating success, or an error
-fn listen_for_kill_item(kill_item: String) -> Result<(), String> {
-    // Get sockets
-    let event_socket = comms::get_event_socket();
+fn listen_for_kill_item(kill_item: String) -> Result<(), Error> {
+    // Get event socket, or return an error
+    let event_socket = comms::get_event_socket()?;
 
     // Read event data from the socket
     let mut event_reader = BufReader::new(&event_socket);
@@ -62,7 +65,7 @@ fn listen_for_kill_item(kill_item: String) -> Result<(), String> {
         // Look to see if the current event points to the item to kill
         if event.contains(&kill_item) && !event.contains("kitty") {
             focus = true;
-            pid = comms::get_pid();
+            pid = comms::get_active_pid()?;
         }
 
         // Kill the item if was in focus, and no longer is
@@ -71,7 +74,7 @@ fn listen_for_kill_item(kill_item: String) -> Result<(), String> {
             && event.contains("activewindow>>")
             && !event.contains(kill_item.as_str())
         {
-            let close_command = format!("{}{}{}", "dispatch hl.dsp.window.close({ window = \"pid:", pid, "\" })");    
+            let close_command = format!("{}{}{}", "dispatch hl.dsp.window.close({ window = \"pid:", pid, "\" })");
             comms::use_request_socket(close_command);
 
             killed = true;
@@ -87,7 +90,7 @@ fn listen_for_kill_item(kill_item: String) -> Result<(), String> {
     }
 
     // Disconnect the event socket
-    event_socket
+    event_socket?
         .shutdown(Shutdown::Both)
         .expect("Unable to disconnect from socket");
 

@@ -1,1 +1,1 @@
-/home/dannyf/Projects/ipc/kill_after_focus_loss/target/debug/kill_after_focus_loss: /home/dannyf/Projects/ipc/kill_after_focus_loss/src/kill_after_focus_loss.rs
+/home/dannyf/.config/Projects/ipc/kill_after_focus_loss/target/debug/kill_after_focus_loss: /home/dannyf/.config/Projects/ipc/comms/src/lib.rs /home/dannyf/.config/Projects/ipc/kill_after_focus_loss/src/kill_after_focus_loss.rs

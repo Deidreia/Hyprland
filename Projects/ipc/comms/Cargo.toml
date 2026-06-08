@@ -7,4 +7,4 @@ edition = "2024"
 
 [[bin]]
 name = "comms"
-path = "src/comms.rs"
+path = "src/lib.rs"
