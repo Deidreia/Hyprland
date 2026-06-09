@@ -1,13 +1,11 @@
 use std::env;
+use std::io::Error;
 use std::io::{BufRead, BufReader};
 use std::net::Shutdown;
-use std::io::Error;
 use std::process;
 
 // My crates
 use comms;
-
-
 
 // TODO return a result to reduce matching/expect
 fn main() {
@@ -29,8 +27,6 @@ fn main() {
     println!("Goodbye World!");
 }
 
-
-
 /// This function listens until one of the items you want to kill comes into focus, and then
 /// returns once it has been found
 ///
@@ -49,35 +45,39 @@ fn listen_for_kill_item(kill_item: String) -> Result<(), Error> {
     let mut event = String::new();
 
     // Things needed to ensure we kill the wanted window
-    let mut focus = false;
+    let mut focused = false;
     let mut killed = false;
     let mut pid = String::new();
 
-    // While the current window isn't a kill item, read data
+    // Read data from the event socket
     event_reader
         .read_line(&mut event)
         .expect("Unable to read from buffer");
 
-    //while !event.contains("Volume Control")  {
+    //  While we haven't killed an application yet
     while killed == false {
         println!("{event}");
 
-        // Look to see if the current event points to the item to kill
-        if event.contains(&kill_item) && !event.contains("kitty") {
-            focus = true;
+        // Look to see if the current event points to the item to kill (that's not the terminal)
+        if event.contains(&kill_item) && event.contains("activewindow") {
+            focused = true;
+            println!("Focused = true");
             pid = comms::get_active_pid()?;
         }
 
         // Kill the item if was in focus, and no longer is
-        // TODO make it so that it's not the 
-        if focus == true
+        if focused == true
             && event.contains("activewindow>>")
             && !event.contains(kill_item.as_str())
         {
-            let close_command = format!("{}{}{}", "dispatch hl.dsp.window.close({ window = \"pid:", pid, "\" })");
-            comms::use_request_socket(close_command);
+            let close_command = format!(
+                "{}{}{}",
+                "dispatch hl.dsp.window.close({ window = \"pid:", pid, "\" })"
+            );
+            comms::use_request_socket(close_command)?;
 
             killed = true;
+            println!("killed = true");
         }
 
         // Clear the buffer so we don't append data to it, and it doesn't grow forever
@@ -90,7 +90,7 @@ fn listen_for_kill_item(kill_item: String) -> Result<(), Error> {
     }
 
     // Disconnect the event socket
-    event_socket?
+    event_socket
         .shutdown(Shutdown::Both)
         .expect("Unable to disconnect from socket");
 

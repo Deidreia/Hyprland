@@ -10,7 +10,7 @@ use std::io::{Error, ErrorKind, Read, Write};
 use std::net::Shutdown;
 use std::os::unix::net::UnixStream;
 
-
+/*
 fn main() {
     match get_event_socket() {
         Ok(_) => (),
@@ -22,7 +22,7 @@ fn main() {
         Err(e) => eprintln!("{e}"),
     }
 }
-
+*/
 
 
 /// Get the hyprland instance signature
@@ -88,7 +88,7 @@ pub fn use_request_socket(command: String) -> Result<String, Error> {
     // Automatically disconnect the socket after the request, or return an error
     request_socket.shutdown(Shutdown::Both)?;
 
-    println!("Response socket shut down");
+    //println!("Response socket shut down");
 
     return Ok(response);
 }

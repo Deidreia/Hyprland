@@ -137,10 +137,11 @@ end
  - This section is for when certain windows come into or go out of focus
  - Don't forget escape characters, `\`
 ]]
-hl.on("window.active", function(window)
+hl.on("window.open", function(window)
 
     -- Kill the Volume Control panel for waybar after focus loss
     if window.title == "Volume Control" then
+        hl.notification.create({ text = "Created Volume Control", duration = 3000 })
         hl.exec_cmd("fish -c \"/home/dannyf/.config/hypr/scripts/kill_after_focus_loss 'Volume Control'\"")
     end
 
