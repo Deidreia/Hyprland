@@ -38,3 +38,6 @@
 # Where scripts live before they're ready
 !Projects/
 !Projects/**
+
+# Build directories to ignore
+target/
