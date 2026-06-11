@@ -24,6 +24,7 @@ hl.on("hyprland.start", function ()
     -- QOL
     hl.exec_cmd("waybar")   -- Status bar
     hl.exec_cmd("swaync")   -- Notification Daemon
+    hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")     -- GUI polkit
 
     -- Hyprprograms
     hl.exec_cmd("hyprpolkitagent")  -- Authentication Daemon
