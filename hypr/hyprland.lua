@@ -194,6 +194,9 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "
 ----------------------
 --- LAYOUT MANAGER ---
 ----------------------
+require("layouts");
+
+
 -- See https://wiki.hypr.land/Configuring/Layouts/Master-Layout/ for more
 hl.config({
     master = {
@@ -205,6 +208,7 @@ hl.config({
 ----  MISC  ----
 ----------------
 
+-- Default hyprland background/logo
 hl.config({
     misc = {
         force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
@@ -231,7 +235,7 @@ hl.config({
         sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
 
         touchpad = {
-            natural_scroll = false,
+            natural_scroll = true, -- False by default
         },
     },
 })
@@ -370,19 +374,4 @@ hl.window_rule({
 --     no_anim = true,
 -- })
 -- overlayLayerRule:set_enabled(false)
-
--- Hyprland-run windowrule
-hl.window_rule({
-    name  = "move-hyprland-run",
-    match = { class = "hyprland-run" },
-
-    move  = "20 monitor_h-120",
-    float = true,
-})
-
--- Create custom workspace rules (or just a custom workspace)
-hl.workspace_rule({
-    workspace = "Work space you want to do stuff in",
-    on_created_empty = "Something you want to launch",
-});
 

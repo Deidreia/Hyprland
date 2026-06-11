@@ -3,6 +3,9 @@
 --[[
  - This section is all of the programs that have custom rules
 ]]
+
+-- TODO custom rules for steam for items on the bottom/top halves of the page
+
 -- Steam (Main)
 hl.window_rule({
   match = {
