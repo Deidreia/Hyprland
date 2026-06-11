@@ -112,8 +112,29 @@ hl.config({
     },
 })
 
+mainMod = "SUPER"                                                                                    
+hl.bind(mainMod .. " + period", hl.dsp.layout("move +col"))
+hl.bind(mainMod .. " + comma", hl.dsp.layout("move -col"))
 
+-- Change the size of the column
+hl.bind(mainMod .. " + space", hl.dsp.layout("colresize +conf")) 
 
  ----------------------
 ---| Custom Layouts |---
  ----------------------
+
+-- Cyclic tape ("lua:cyclic" to use)
+
+hl.layout.register("cyclic", {
+    recalculate = function(ctx)
+        local num_windows = #ctx.targets
+
+        hl.notification.create({ text = "cyclic test", duration = 3000})
+
+        for i, target in ipairs(ctx.targets) do
+            target:place(ctx:column(i, num_windows))
+        end
+
+    end,
+})
+
