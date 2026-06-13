@@ -64,6 +64,9 @@ hl.window_rule({
     workspace = "10",
 })
 
+-- Closing a Steam game
+
+
 
 -- Spotify
 hl.window_rule({
@@ -98,6 +101,7 @@ hl.window_rule({
 })
 
 
+
 -- Every preconfigured floating window
 --[[
 -- This actually applies to EVERY window, it seems
@@ -118,7 +122,7 @@ local num_monitors = #monitors      -- Get the number of monitors from the list
 
 --hl.notification.create({ text = "Total monitors: " .. num_monitors, duration = 10000 })
 
-if num_monitors == 0 then                                                                         
+if num_monitors == 0 then
     hl.window_rule({
       match = {
         class = "discord"
@@ -139,9 +143,8 @@ end
 --[[
  - This section is for when certain windows come into or go out of focus after their creation
  - Don't forget escape characters, `\`
-]]
+--]]
 hl.on("window.open", function(window)
-
     -- Kill the Volume Control panel for waybar after focus loss
     if window.title == "Volume Control" then
         hl.exec_cmd("fish -c \"/home/dannyf/.config/hypr/scripts/kill_after_focus_loss 'Volume Control'\"")
@@ -150,4 +153,15 @@ hl.on("window.open", function(window)
 end)
 
 
+
+--[[
+ - This section is for when certain windows are shutdown.
+--]]
+hl.on("window.close", function(window)
+    -- Move back to steam after killing a steam game
+    if string.find(window.class, "steam_app_") then
+      hl.dispatch(hl.dsp.focus({ workspace = "2" }))
+    end
+
+end)
 
