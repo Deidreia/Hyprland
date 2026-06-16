@@ -32,7 +32,7 @@ hl.window_rule({
         title = "negative:Steam"
     },
     float = true,
-    move = { "cursor_x", "monitor_h / 2" }
+    --move = { "cursor_x", "monitor_h / 2" }
 })
 
 
@@ -63,8 +63,6 @@ hl.window_rule({
     },
     workspace = "10",
 })
-
--- Closing a Steam game
 
 
 
