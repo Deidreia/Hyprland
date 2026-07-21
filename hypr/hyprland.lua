@@ -23,7 +23,7 @@ hl.notification.create({
 ------------------
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
-require("display_list")
+require("displays")
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -57,8 +57,13 @@ require("shutdown")
 -------------------------------
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
 
+-- Cursor Size
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+
+-- Fix the dark font color in dolphin
+hl.env("QT_QPA_PLATFORMTHEME", "kde")
+hl.env("QT_STYLE_OVERRIDE", "kvantum")
 
 
 -----------------------
@@ -220,6 +225,8 @@ hl.config({
 ---------------
 ---- INPUT ----
 ---------------
+require("devices")
+
 
 hl.config({
     input = {

@@ -8,7 +8,7 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("waybar & hyprpaper & firefox") -- Execute waybar, hyprpaper, firefox
 end)
 
-Version: 5-13-26
+Version: 6-30-26
 ]]
 
 -- Enable hyprpolkitagent
@@ -32,6 +32,9 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("hyprsunset")       -- Bluelight filter at night
     hl.exec_cmd("hypridle")         -- Start the Idling daemon to save power
     hl.exec_cmd("hyprpolkitagent")  -- Polkit agent for GUI applications
+
+    -- Email clients
+    --hl.exec_cmd("firefox -private-window 'github.com'")
     
 end) -- End to the hyprland.start function. DON'T DELETE IT
 

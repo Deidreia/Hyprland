@@ -9,30 +9,24 @@ use comms;
 
 // TODO return a result to reduce matching/expect
 fn main() {
-    println!("Hello World!\n");
-
     let args: Vec<String> = env::args().collect();
     let kill_item = args[1].clone();
-
-    println!("Item to kill is: {}", kill_item);
 
     // Listen for one of the windows you want to become active
     match listen_for_kill_item(kill_item) {
         Ok(()) => (),
         Err(e) => {
-            eprint!("{e}");
+            eprint!("An error has occured:\n{e}");
             process::exit(0);
         }
     }
-    println!("Goodbye World!");
 }
 
 /// This function listens until one of the items you want to kill comes into focus, and then
 /// returns once it has been found
 ///
 /// Params:
-/// request_socket_path - The path to the socket responsible for making requests
-/// event_socket_path - The path to the socket responsible for reading events
+/// kill_item: A string representation of the item you want to kill
 ///
 /// Returns:
 /// A Result containing either an empty tuple indicating success, or an error
@@ -58,7 +52,7 @@ fn listen_for_kill_item(kill_item: String) -> Result<(), Error> {
     while killed == false {
         println!("{event}");
 
-        // Look to see if the current event points to the item to kill (that's not the terminal)
+        // Look to see if the current event points to the item to kill
         if event.contains(&kill_item) && event.contains("activewindow") {
             focused = true;
             println!("Focused = true");

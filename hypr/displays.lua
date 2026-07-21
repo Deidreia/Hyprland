@@ -10,20 +10,35 @@ hl.monitor({
 })
 
 
-Version 5-13-26
+Version 7-20-26
 
 ]]
 
-
-
--- Ultra Wide
+-- QD OLED
 hl.monitor({
   output = "DP-3",
-  mode = "5120x1440@240",
+  mode = "2560x1440@239.99",
+  position = "0x0",
+  scale = 1.00,
+})
+
+-- Nano IPS
+hl.monitor({
+  output = "DP-2",
+  mode = "2560x1440@144",
+  position = "2560x0",
+  scale = 1.00,
+})
+
+-- Ultra Wide
+--[[
+hl.monitor({
+  output = "DP-3",
+  mode = "5120x1440@239.76",
   position = "0x0",
   scale = 1.25,
 })
-
+--]]
 
 -- Unscale XWayland (fix blurry applications)
 hl.config({

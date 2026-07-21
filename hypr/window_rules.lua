@@ -13,6 +13,7 @@ hl.window_rule({
   },
   workspace = "2 silent",
   float = false,
+  suppress_event = "activate"
 })
 
 
@@ -71,7 +72,8 @@ hl.window_rule({
   match = {
     class = "Spotify"
   },
-  workspace = "3 silent"
+  workspace = "3 silent", 
+  move = {"monitor_w / 10", "monitor_h"}
 })
 
 
@@ -99,6 +101,14 @@ hl.window_rule({
 })
 
 
+-- GUI file explorer
+hl.window_rule({
+  match = {
+    class = "org.kde.dolphin"
+  },
+  float = true,
+  move = { "cursor_x", "monitor_h / 3"}
+})
 
 -- Every preconfigured floating window
 --[[
@@ -145,7 +155,7 @@ end
 hl.on("window.open", function(window)
     -- Kill the Volume Control panel for waybar after focus loss
     if window.title == "Volume Control" then
-        hl.exec_cmd("fish -c \"/home/dannyf/.config/hypr/scripts/kill_after_focus_loss 'Volume Control'\"")
+      hl.exec_cmd("fish -c \"/home/dannyf/.config/hypr/scripts/kill_after_focus_loss 'Volume Control'\"")
     end
 
 end)

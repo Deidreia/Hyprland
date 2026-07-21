@@ -124,6 +124,7 @@ hl.bind(mainMod .. " + space", hl.dsp.layout("colresize +conf"))
  ----------------------
 
 -- Cyclic tape ("lua:cyclic" to use)
+-- WIP
 
 hl.layout.register("cyclic", {
     recalculate = function(ctx)
