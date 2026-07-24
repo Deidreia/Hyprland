@@ -4,8 +4,6 @@
  - This section is all of the programs that have custom rules
 ]]
 
--- TODO custom rules for steam for items on the bottom/top halves of the page
-
 -- Steam (Main)
 hl.window_rule({
   match = {
@@ -29,8 +27,8 @@ hl.window_rule({
 -- Steam (Everything else)
 hl.window_rule({
     match = {
-        class = "steam",
-        title = "negative:Steam"
+      class = "steam",
+      title = "negative:Steam"
     },
     float = true,
     --move = { "cursor_x", "monitor_h / 2" }
@@ -59,10 +57,11 @@ hl.window_rule({
 
 -- Steam (Games)
 hl.window_rule({
-    match = {
-        class = "steam_app_[0-9]+"
-    },
-    workspace = "10",
+  match = {
+      class = "steam_app_[0-9]+"
+  },
+  workspace = "10",
+  confine_pointer = true,
 })
 
 
@@ -122,40 +121,34 @@ hl.window_rule({
 })
 
 
+
+
 --[[
  - Add different applications to different places depending on how many monitors are connected
 ]]
-local monitors = hl.get_monitors()  -- Get a list of monitors                                    
-local num_monitors = #monitors      -- Get the number of monitors from the list                  
+
 
 --hl.notification.create({ text = "Total monitors: " .. num_monitors, duration = 10000 })
 
-if num_monitors == 0 then
-    hl.window_rule({
-      match = {
-        class = "discord"
-      },
-      workspace = "3 silent"
-    })
-else
-    hl.window_rule({
-      match = {
-        class = "discord"
-      },
-      workspace = "4 silent"
-    })
-end
+  hl.window_rule({
+    match = {
+      class = "discord"
+    },
+    workspace = "3 silent"
+  })
 
 
 
 --[[
- - This section is for when certain windows come into or go out of focus after their creation
+ - This section is for when certain windows get created.
  - Don't forget escape characters, `\`
+ - Seems like at the current moment, you must use an absolute path
 --]]
 hl.on("window.open", function(window)
     -- Kill the Volume Control panel for waybar after focus loss
     if window.title == "Volume Control" then
-      hl.exec_cmd("fish -c \"/home/dannyf/.config/hypr/scripts/kill_after_focus_loss 'Volume Control'\"")
+      --hl.exec_cmd("fish -c \"/home/dannyf/.config/hypr/scripts/kill_after_focus_loss 'Volume Control'\"")
+      hl.exec_cmd("fish -c \"~/.config/hypr/scripts/kill_after_focus_loss 'Volume Control'\"")
     end
 
 end)
@@ -167,7 +160,9 @@ end)
 --]]
 hl.on("window.close", function(window)
     -- Move back to steam after killing a steam game
+    -- TODO make this also check if you are in the workspace that the game is running in.
     if string.find(window.class, "steam_app_") then
+     
       hl.dispatch(hl.dsp.focus({ workspace = "2" }))
     end
 
