@@ -54,17 +54,33 @@ hl.window_rule({
   move = { "cursor_x - window_w", "cursor_y - window_h" }
 })
 
-
 -- Steam (Games)
 hl.window_rule({
   match = {
-      class = "steam_app_[0-9]+"
+    class = "steam_app_[0-9]+"
   },
   workspace = "10",
   confine_pointer = true,
 })
 
 
+-- Prism Launcher rules
+hl.window_rule({
+  match = {
+    title = "Console window*.*"
+  },
+
+  move = { "cursor_x - window_w", "cursor_y - window_h" }
+})
+
+-- Minecraft
+hl.window_rule({
+  match = {
+    class = "Minecraft*.*"
+  },
+  workspace = "10",
+  confine_pointer = true,
+})
 
 -- Spotify
 hl.window_rule({
@@ -83,7 +99,8 @@ hl.window_rule({
         title = "Volume Control"
     },
     float = true,
-    -- 20 is gap out (gap between window and monitor border), 33 is waybar height
+    -- 20 is gap out (gap between 
+    -- title = "Console window"window and monitor border), 33 is waybar height
     move = { "monitor_w - window_w - 20 ", "(monitor_h / window_h) + 33 + 20" },
     no_initial_focus = true,
     pin = true,
@@ -109,23 +126,25 @@ hl.window_rule({
   move = { "cursor_x", "monitor_h / 3"}
 })
 
--- Every preconfigured floating window
---[[
--- This actually applies to EVERY window, it seems
+
+-- KDE Connect
 hl.window_rule({
-    match = {
-        title = "[a-zA-A0-9]+"
-    },
-    float = true,
-    move = { "cursor_x - (window_w / 2)", "cursor_y / 2" },
+  match = {
+    -- Little regex I came up with (NO FUCKING AI OR STACKOVERFLOW)
+    title = "KDE Connect( [a-zA-Z]*)*"
+  },
+  workspace = "5",
+  
 })
 
+-- KDE Connect SMS
+hl.window_rule({
+  match = {
+    class = "org.kde.kdeconnect.sms"
+  },
+  float = true,
+})
 
-
-
---[[
- - Add different applications to different places depending on how many monitors are connected
-]]
 
 
 --hl.notification.create({ text = "Total monitors: " .. num_monitors, duration = 10000 })
@@ -144,6 +163,8 @@ hl.window_rule({
  - Don't forget escape characters, `\`
  - Seems like at the current moment, you must use an absolute path
 --]]
+
+-- Volume Control
 hl.on("window.open", function(window)
     -- Kill the Volume Control panel for waybar after focus loss
     if window.title == "Volume Control" then
@@ -151,6 +172,14 @@ hl.on("window.open", function(window)
       hl.exec_cmd("fish -c \"~/.config/hypr/scripts/kill_after_focus_loss 'Volume Control'\"")
     end
 
+end)
+
+-- KDE Connect stuff
+hl.on("window.open", function(window)
+    -- Kill the Volume Control panel for waybar after focus loss
+    if window.title == "KDE Connect SMS" then
+      hl.exec_cmd("fish -c \"~/.config/hypr/scripts/kill_after_focus_loss 'SMS'\"")
+  end
 end)
 
 
@@ -161,7 +190,7 @@ end)
 hl.on("window.close", function(window)
     -- Move back to steam after killing a steam game
     -- TODO make this also check if you are in the workspace that the game is running in.
-    if string.find(window.class, "steam_app_") then
+    if string.find(window.class, "steam_app_") or string.find(window.class, "Minecraft") then
      
       hl.dispatch(hl.dsp.focus({ workspace = "2" }))
     end

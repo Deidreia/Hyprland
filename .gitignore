@@ -39,5 +39,10 @@
 !Projects/
 !Projects/**
 
+
+# nvim settings
+!nvim/
+!nvim/**
+
 # Build directories to ignore
 target/

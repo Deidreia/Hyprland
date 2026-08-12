@@ -17,11 +17,11 @@
  
     "modules-left": [
         "hyprland/workspaces",
-        "custom/media"
     ],
 
     "modules-center": [
-        "hyprland/window"
+        //"hyprland/window"
+        "custom/media"
     ],
     
     "modules-right": [
@@ -75,13 +75,15 @@
             "2": "",
             "3": "  /",
             "4": "",
+            "5": "",
+            "6": "",
             //"urgent": "!",
             //"active": "",
             "default": ""
         },
         "persistent-workspaces": {
-            "*": [1, 2, 3, 4],      // Keep these open on all monitors
-            "DP-3": [1, 2, 3, 4]    // Keep these open on 1 monitor, DP-3
+            "DP-3": [1, 2, 4],    // Keep these open on 1 monitor, DP-3
+            "DP-2": [3, 4],
         }
     },
 

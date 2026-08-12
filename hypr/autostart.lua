@@ -8,33 +8,40 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("waybar & hyprpaper & firefox") -- Execute waybar, hyprpaper, firefox
 end)
 
-Version: 6-30-26
+Version: 8-1-26
 ]]
 
--- Enable hyprpolkitagent
---systemctl --user start hyprpolkitagent
-
 hl.on("hyprland.start", function ()
-    -- My stuff
-    hl.exec_cmd("spotify")  -- Launch spotify
-    hl.exec_cmd("discord")  -- Launch discord
-    hl.exec_cmd("steam")    -- Lanuch Steam
-    -- Email
+  -- My stuff
+  hl.exec_cmd("steam")    -- Lanuch Steam
+  hl.exec_cmd("discord")  -- Launch discord
 
-    -- QOL
-    hl.exec_cmd("waybar")   -- Status bar
-    hl.exec_cmd("swaync")   -- Notification Daemon
-    hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")     -- GUI polkit
+  -- Launch spotify after discord opens to ensure it will be discord on the left, and 
+  -- spotify on the right
+  hl.on("window.open", function (window)
+    -- Check to see if discord opened
+    if window.title == "Discord" then
+      hl.exec_cmd("spotify")
+    end
+  end)
 
-    -- Hyprprograms
-    hl.exec_cmd("hyprpolkitagent")  -- Authentication Daemon
-    hl.exec_cmd("hyprpaper")        -- Desktop Background
-    hl.exec_cmd("hyprsunset")       -- Bluelight filter at night
-    hl.exec_cmd("hypridle")         -- Start the Idling daemon to save power
-    hl.exec_cmd("hyprpolkitagent")  -- Polkit agent for GUI applications
+  hl.exec_cmd("kdeconnect")
+  
 
-    -- Email clients
-    --hl.exec_cmd("firefox -private-window 'github.com'")
+  -- QOL
+  hl.exec_cmd("waybar")   -- Status bar
+  hl.exec_cmd("swaync")   -- Notification Daemon
+  hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")     -- GUI polkit
+
+  -- Hyprprograms
+  hl.exec_cmd("hyprpolkitagent")  -- Authentication Daemon
+  hl.exec_cmd("hyprpaper")        -- Desktop Background
+  hl.exec_cmd("hyprsunset")       -- Bluelight filter at night
+  hl.exec_cmd("hypridle")         -- Start the Idling daemon to save power
+  hl.exec_cmd("hyprpolkitagent")  -- Polkit agent for GUI applications
+
+  -- Email clients
+  --hl.exec_cmd("firefox -private-window 'github.com'")
     
 end) -- End to the hyprland.start function. DON'T DELETE IT
 

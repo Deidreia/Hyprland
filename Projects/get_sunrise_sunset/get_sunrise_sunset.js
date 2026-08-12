@@ -27,6 +27,8 @@ async function main() {
 }
 
 
+
+
 // This function gets your coordinates from an IP address
 async function get_coordinates() {
     let ip = await get_ip();
@@ -50,6 +52,8 @@ async function get_ip() {
 
     return address;
 }
+
+
 
 
 // This function finds the sunrise and sun set times, based on your longitude, and latitude

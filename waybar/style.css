@@ -41,20 +41,25 @@
 }
 
 .modules-left {
-    background-color: @charcoal;
     border-radius: 50px;
     margin: 5px;
 }
 
-.modules-right {
-    background-color: @stone;
-    border-radius: 50px;
-    margin: 5px;
+.modules-center {
+  background-color: rgba(86, 143, 79, .75); 
+  border-radius: 50px;
+  margin: 5px;
+}
 
-    /*
-    animation-name: myAnimation;
-    animation-duration: 4s;
-    */
+.modules-right {
+  background-color: @stone;
+  border-radius: 50px;
+  margin: 5px;
+
+  /*
+  animation-name: myAnimation;
+  animation-duration: 4s;
+  */
 }
 
 
@@ -82,15 +87,15 @@
     /* box-shadow: 5px 5px #08457e; */
 }
 
-/* Music on left side of screen*/
+/* Custom music display */
+/*
 #custom-media {
-    /* background-color: rgba(12, 63, 3, .75); */
     background-color: rgba(86, 143, 79, .75);
     border-radius: 15px;
     margin: 5px;
     color: white;
 }
-
+*/
 
 
 

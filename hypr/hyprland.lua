@@ -76,27 +76,6 @@ hl.env("QT_STYLE_OVERRIDE", "kvantum")
 -----------------------
 
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Permissions/
--- Please note permission changes here require a Hyprland restart and are not applied on-the-fly
--- for security reasons
-
--- A la android permissions
-
--- hl.config({
---   ecosystem = {
---     enforce_permissions = true,
---   },
--- })
-
--- Format:
--- hl.permission({ binary, type, mode })
-    -- binary = file path
-    -- type = screencopy/plugin/keyboard/cursorpos
-    -- mode = allow/ask/deny
-
--- Examples
--- hl.permission("/usr/(bin|local/bin)/grim", "screencopy", "allow")
--- hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", "screencopy", "allow")
--- hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
 
 
 -----------------------
@@ -308,9 +287,35 @@ hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 10 do
-    local key = i % 10 -- 10 maps to key 0
-    hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
-    hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
+  local key = i % 10 -- 10 maps to key 0
+ 
+  -- For the 4th workspace, check the current monitor, and make sure it moves there
+  if i == 4 then
+    local prev_window = hl.get_active_window()
+
+    hl.bind(mainMod .. " + " .. key, function()
+      hl.notification.create({ 
+        text = prev_window.title, 
+        duration = 3000,           -- Duration in milliseconds
+        icon = 5,                  -- (Optional) Icon ID number
+        font_size = 13             -- (Optional) Font size
+    })
+
+
+      -- Get the active window in the workplace
+      
+      
+
+      -- Move the workspace to the current monitor
+      hl.dispatch(hl.dsp.workspace.move({workspace = 4, monitor = "current"}))
+
+      -- Display the original active window
+
+    end)
+  end
+
+  hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
+  hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end
 
 -- Example special workspace (scratchpad)

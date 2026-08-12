@@ -112,30 +112,28 @@ hl.config({
     },
 })
 
-mainMod = "SUPER"                                                                                    
-hl.bind(mainMod .. " + period", hl.dsp.layout("move +col"))
-hl.bind(mainMod .. " + comma", hl.dsp.layout("move -col"))
-
--- Change the size of the column
-hl.bind(mainMod .. " + space", hl.dsp.layout("colresize +conf")) 
 
  ----------------------
 ---| Custom Layouts |---
  ----------------------
 
--- Cyclic tape ("lua:cyclic" to use)
+-- Cyclic tape 
+-- "layout = lua:cyclic" to use
 -- WIP
-
+-- ctx contains convience functions
 hl.layout.register("cyclic", {
-    recalculate = function(ctx)
-        local num_windows = #ctx.targets
+  recalculate = function(ctx)
+    local num_windows = #ctx.targets
 
-        hl.notification.create({ text = "cyclic test", duration = 3000})
+    hl.notification.create({ text = "cyclic test", duration = 3000})
+    hl.notification.create({ text = num_windows, duration = 5000})
 
-        for i, target in ipairs(ctx.targets) do
-            target:place(ctx:column(i, num_windows))
-        end
+    for i, target in ipairs(ctx.targets) do
+      -- If you're not on the first or last window, 
+      target:place(ctx:column(i, num_windows))
 
-    end,
+    end
+
+  end,
 })
 
