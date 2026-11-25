@@ -20,7 +20,7 @@ local num_monitors = #monitors
 --- Workspace 1 lives exclusively on the left monitor
 hl.workspace_rule({
   workspace = "1",
-  monitor = "DP-3",
+  monitor = "DP-4",
   default = true,
 })
 

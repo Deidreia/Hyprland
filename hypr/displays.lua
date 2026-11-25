@@ -31,14 +31,14 @@ hl.monitor({
 })
 
 -- Ultra Wide
---[[
 hl.monitor({
-  output = "DP-3",
-  mode = "5120x1440@239.76",
+  output = "DP-4",
+  mode = "3840x1080@60",
   position = "0x0",
   scale = 1.25,
+  supports_hdr = -1
 })
---]]
+
 
 -- Unscale XWayland (fix blurry applications)
 hl.config({

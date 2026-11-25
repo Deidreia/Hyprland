@@ -9,9 +9,9 @@ if not vim.uv.fs_stat(lazypath) then
   vim.fn.system { "git", "clone", "--filter=blob:none", repo, "--branch=stable", lazypath }
 end
 
--- Put lazy into the runtime path of neovim for the "require" below
 vim.opt.rtp:prepend(lazypath)
 
+-- Put lazy into the runtime path of neovim for the "require" below
 local lazy_config = require "configs.lazy"
 
 -- load plugins
@@ -39,3 +39,6 @@ end)
 
 
 -- Custom stuff below this line
+vim.opt.colorcolumn = "100"
+-- set colorcolum=100
+vim.api.nvim_set_hl(0, "ColorColumn", {bg = "#2c323c" })

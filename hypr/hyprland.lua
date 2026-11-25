@@ -256,8 +256,9 @@ local mms = "SUPER + SHIFT "
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock")) -- Lock the PC
 
 -- TODO make the first two here disable launcher after pressing the windows key a second time
-hl.bind("SUPER + SUPER_L", hl.dsp.exec_cmd(menu)) -- L Windows to launch application
-hl.bind("SUPER + SUPER_R", hl.dsp.exec_cmd(menu)) -- R Windows to launch application
+ -- L Windows to launch application
+hl.bind("Super_L", hl.dsp.exec_cmd(menu), { release = true }) -- L windows to launch application
+hl.bind("SUPER_R", hl.dsp.exec_cmd(menu), { release = true }) -- R Windows to launch application
 
 hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m window")) -- Take a screenshot of a window
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m region")) -- Take a screenshot of an area defined by the mouse

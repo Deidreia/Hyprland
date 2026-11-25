@@ -3,5 +3,5 @@
 #firefox --no-remote -private-window "gmail.com" &
 #firefox --no-remote -private-window "mywcu.wcu.edu" &
 
-firefox --no-remote -P Danny &
-firefox --no-remote -P WCU &
+firefox --no-remote -P default-release &
+#firefox --no-remote -P WCU &
