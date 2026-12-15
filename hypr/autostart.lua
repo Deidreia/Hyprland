@@ -5,7 +5,7 @@ This file contains the programs you wish to start as soon as hyprland starts
 hl.on("hyprland.start", function () 
     hl.exec_cmd(terminal)
     hl.exec_cmd("nm-applet")
-    hl.exec_cmd("waybar & hyprpaper & firefox") -- Execute waybar, hyprpaper, firefox
+    --hl.exec_cmd("waybar & hyprpaper & firefox") -- Execute waybar, hyprpaper, firefox
 end)
 
 Version: 8-1-26
@@ -25,7 +25,7 @@ hl.on("hyprland.start", function ()
     end
   end)
 
-  hl.exec_cmd("kdeconnect")
+  -- hl.exec_cmd("kdeconnect")
   
 
   -- QOL
@@ -38,7 +38,6 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("hyprpaper")        -- Desktop Background
   hl.exec_cmd("hyprsunset")       -- Bluelight filter at night
   hl.exec_cmd("hypridle")         -- Start the Idling daemon to save power
-  hl.exec_cmd("hyprpolkitagent")  -- Polkit agent for GUI applications
 
   -- Email clients
   --hl.exec_cmd("firefox -private-window 'github.com'")

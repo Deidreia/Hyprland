@@ -39,7 +39,8 @@ hl.config({
 
         -- specifies the scale factor of windows on the special workspace 
         -- (Float [0 - 1]) (Default = 1)
-        special_scale_factor = 1,
+        -- DEPRECIATED
+        -- special_scale_factor = 1,
 
         -- specifies the auto-split width multiplier. Multiplying window size is useful on 
         -- widescreen monitors where window W > H even after several splits. (Default = true)

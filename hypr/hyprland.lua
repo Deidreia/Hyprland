@@ -9,6 +9,13 @@
 -- Create your files separately and then require them like this:
 -- require("myColors") // myColors needs to be a .lua file
 
+-- Enable print statments to show up after doing `hyprctl rollinglog -f | grep "\[Lua\]"`
+hl.config({
+  debug = {
+    disable_logs = false,
+  }
+})
+
 -- Send a notification saying that hyprland was reloaded
 hl.notification.create({ 
     text = "Hyprland reloaded", 
@@ -21,14 +28,25 @@ hl.notification.create({
 ---------------------------
  --- Default Variables ---
 ---------------------------
+-- Get the current devices name via new thread, then read a single line output.
+local handle = io.popen("hostnamectl | grep Model")
+device_name = handle:read("*l")
+handle:close()
 
+print(device_name)
+
+
+monitors = hl.get_monitors()
+
+-- for _, mon in ipairs(monitors) do
+--     print(mon.name, mon.width, mon.height, mon.scale)
+-- end
 
 ------------------
 ---- MONITORS ----
 ------------------
-
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
-require("displays")
+require("display_rules")
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -44,7 +62,6 @@ local menu        = "hyprlauncher"
 ---- AUTOSTART ----
 -------------------
 -- See https://wiki.hypr.land/Configuring/Basics/Autostart/
-
 require("autostart")
 
 

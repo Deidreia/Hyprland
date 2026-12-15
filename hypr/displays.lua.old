@@ -1,0 +1,69 @@
+--[[
+This file contains all of the displays that you will connect to
+
+Template:
+hl.monitor({
+    output = "DP-1",
+    mode = "1920x1080@144",
+    position = "0x0",
+    scale = 1,
+})
+
+
+Version 11-27-26
+
+]]
+
+-- require('local? path')
+
+
+
+
+
+-- QD OLED
+hl.monitor({
+  output = "DP-3",
+  mode = "2560x1440@239.99",
+  position = "0x0",
+  scale = 1.00,
+})
+
+-- Nano IPS
+hl.monitor({
+  output = "DP-2",
+  mode = "2560x1440@144",
+  position = "2560x0",
+  scale = 1.00,
+})
+
+-- Ultra Wide
+hl.monitor({
+  output = "desc: Samsung Electric Company Odyssey G95C HNTY900662",
+  -- mode = "5120x1440",
+  mode = "2560x1440@240",
+  position = "0x0",
+  scale = auto,
+  -- supports_hdr = -1
+})
+
+
+-- Laptop display
+hl.monitor({
+  output = "Chimei Innolux Corporation 0x153C",
+  mode = "1920x1080@144",
+})
+
+
+-- HDMI
+hl.monitor({
+  output = "HDMI-A-1",
+  mirror = "eDP-1",
+})
+
+
+-- Unscale XWayland (fix blurry applications)
+hl.config({
+    xwayland = { force_zero_scaling = true }
+})
+
+-- Toolkit-specific scale

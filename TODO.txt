@@ -1,12 +1,25 @@
+TOP PRIORITY:
+  displays
+    key bind to move workspace to a monitor
+
+  Reminder script
+    Searchable by name, number, whatever future method (if supplied)
+    otherwise display "starred" top priority tasks
+    CRUD (Create Read Update Delete) commands for tasks
+    better task sorting (json? headers that are names? number of tabs > # children?)
+
+
 1. A way to minimize things on the current workspace to make them reappear at a later time
     1a. A section of open that are running (not shown in a workspace though), maybe at the end of
 the list of workspaces?
 
-2. Waybar
+2. Waybar (Now QuickShell)
     2a. Group similar things together in groups (ex. wifi and bluetooth in a connectivity group)
 https://github.com/Vijay-papanaboina/wifi-manager
     2b. Style.css (colors match desktop background)
     2c. Music Daemon that's capable of watching audio sources (maybe just common music sources)
+      clicking pauses music
+      Maybe just a generic one that shows master and process (firefox, discord, etc) processes
     2d. top x for things using the most CPU
     2e. audio controls
     2f. Place to view x amount of old notification
