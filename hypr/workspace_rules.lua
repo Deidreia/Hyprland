@@ -13,6 +13,8 @@ Version: 12-14-26
 -- local workspaces = hl.get_workspaces()
 -- local num_workspaces = #workspaces
 
+local left_monitor = "desc: Microstep MAG 271QPX E2"
+local right_monitor = "desc: LG Electronics 27GL850 006NTBK5D877"
 
  ---------------------------------
 ---| Custom Workspaces / Rules |---
@@ -21,7 +23,7 @@ Version: 12-14-26
 --- Workspace 1 lives exclusively on the left monitor
 hl.workspace_rule({
   workspace = "1",
-  monitor = "desc: Microstep MAG 271QPX E2",
+  monitor = left_monitor,
   default = true,
 })
 
@@ -30,14 +32,14 @@ hl.workspace_rule({
 hl.workspace_rule({
   workspace = "2",
   layout = "scrolling",
-  -- monitor = "DP-7",
+  monitor = left_monitor,
 })
 
 --- Workspace 3
 hl.workspace_rule({
     workspace = "3",
     layout = "scrolling",
-    -- monitor = "DP-7",
+    monitor = right_monitor,
   })
 
 --- Workspace 4
@@ -45,16 +47,15 @@ hl.workspace_rule({
   workspace = "4",
   -- layout = "lua:cyclic",
   layout = "scrolling",
-  -- on_created_empty = "fish -c \"/home/dannyf/.config/hypr/scripts/open_firefox.fish\"",
 })
 
+-- When the 4th workspace is opened, and it is empty, open firefox
 hl.on("workspace.created", function(ws)
   if ws.name == "4" and ws.is_empty then
     os.execute("fish -c \"/home/dannyf/.config/hypr/scripts/open_firefox.fish\"")
   end
 end
 )
-
 
 
 -- Workspace 5

@@ -26,7 +26,7 @@ hl.on("hyprland.start", function ()
   end)
 
   -- hl.exec_cmd("kdeconnect")
-  
+
 
   -- QOL
   hl.exec_cmd("waybar")   -- Status bar
@@ -39,24 +39,4 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("hyprsunset")       -- Bluelight filter at night
   hl.exec_cmd("hypridle")         -- Start the Idling daemon to save power
 
-  -- Email clients
-  --hl.exec_cmd("firefox -private-window 'github.com'")
-    
 end) -- End to the hyprland.start function. DON'T DELETE IT
-
-
-
-
-
--- Commented out to show syntax, and not use resources everytime a window is opened
---[[
--- Even that happens on a window getting opened
-hl.on("window.open", function (window)
-  -- Check to see if a newly created window is spotify
-  if string.find(window.title, "Spotify") then
-    hl.notification.create({ text = window.title .. " launched", duration = 3000, icon = 5 })
---    hl.dispatch(hl.dsp.window.float({ action = "set" }))
---    hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
-  end
-end)
-]]

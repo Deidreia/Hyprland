@@ -37,11 +37,6 @@ hl.config({
         -- specified (anything other than l,r,u/t,d/b)
         permanent_direction_override = false,
 
-        -- specifies the scale factor of windows on the special workspace 
-        -- (Float [0 - 1]) (Default = 1)
-        -- DEPRECIATED
-        -- special_scale_factor = 1,
-
         -- specifies the auto-split width multiplier. Multiplying window size is useful on 
         -- widescreen monitors where window W > H even after several splits. (Default = true)
         split_width_multiplier = true,
@@ -126,15 +121,23 @@ hl.layout.register("cyclic", {
   recalculate = function(ctx)
     local num_windows = #ctx.targets
 
-    hl.notification.create({ text = "cyclic test", duration = 3000})
-    hl.notification.create({ text = num_windows, duration = 5000})
+    if num_windows == 0 then
+      return
+    end
+    -- print("cyclic test")
+    -- print(num_windows)
 
     for i, target in ipairs(ctx.targets) do
-      -- If you're not on the first or last window, 
-      target:place(ctx:column(i, num_windows))
+      -- target:place(ctx:column(i, num_windows))
+      target:place(ctx:split(ctx:column(i, num_windows), "top", 1))
+      print(i)
+      print(target.box)
 
-    end
-
+    end  
   end,
+
+  layout_msg = function(ctx, msg)
+    print(msg)
+  end
 })
 
