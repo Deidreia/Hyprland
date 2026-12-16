@@ -20,13 +20,15 @@ Version 12-14-26
 --   duration = 3000
 -- })
 
--- Select the correct machine
+  -----------------------------
+--| Select the correct machine |--
+  -----------------------------
 -- Laptop
-  if string.match(device_name, "F15") then
+  if string.match(DEVICE_NAME, "F15") then
   require("displays/f15")
 
--- Desktop
-elseif string.match(device_name, "Something here") then
+-- Desktop (escape - with %)
+elseif string.match(DEVICE_NAME, "MS%-7D67") then
   require("displays/desktop")
 
 -- Something new?

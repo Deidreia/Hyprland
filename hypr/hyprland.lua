@@ -17,8 +17,8 @@ hl.config({
 })
 
 -- Send a notification saying that hyprland was reloaded
-hl.notification.create({ 
-    text = "Hyprland reloaded", 
+hl.notification.create({
+    text = "Hyprland reloaded",
     duration = 3000,           -- Duration in milliseconds
     icon = 5,                  -- (Optional) Icon ID number
     font_size = 13             -- (Optional) Font size
@@ -30,15 +30,22 @@ hl.notification.create({
 ---------------------------
 -- Get the current devices name via new thread, then read a single line output.
 local handle = io.popen("hostnamectl | grep Model")
-device_name = handle:read("*l")
-handle:close()
 
-print(device_name)
+-- Declare a global variable
+DEVICE_NAME = nil
 
+-- Populate the global variable
+if handle ~= nil then
+  DEVICE_NAME = handle:read("*l")
+  handle:close()
+end
 
-monitors = hl.get_monitors()
+print(DEVICE_NAME)
 
--- for _, mon in ipairs(monitors) do
+-- A table of all monitors
+MONITORS = hl.get_monitors()
+
+-- for _, mon in ipairs(MONITORS) do
 --     print(mon.name, mon.width, mon.height, mon.scale)
 -- end
 
@@ -51,7 +58,6 @@ require("display_rules")
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
-
 -- Set programs that you use
 local terminal    = "kitty"
 local fileManager = "dolphin"
@@ -91,14 +97,12 @@ hl.env("QT_STYLE_OVERRIDE", "kvantum")
 -----------------------
 ----- PERMISSIONS -----
 -----------------------
-
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Permissions/
 
 
 -----------------------
 ---- LOOK AND FEEL ----
 -----------------------
-
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
     general = {
@@ -132,7 +136,7 @@ hl.config({
             enabled      = true,
             range        = 4,
             render_power = 3,
-            color        = 0xee1a1a1a,
+            color        = "0xee1a1a1a",
         },
 
         blur = {
@@ -267,7 +271,7 @@ hl.device({
 ---------------------
 -- Sets "Windows" key as main modifier
 local mainMod = "SUPER"
-local mms = "SUPER + SHIFT "
+local mms = "SUPER + SHIFT"
 
 -- Custom keybinds
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock")) -- Lock the PC
@@ -275,7 +279,7 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock")) -- Lock the PC
 -- TODO make the first two here disable launcher after pressing the windows key a second time
  -- L Windows to launch application
 hl.bind("Super_L", hl.dsp.exec_cmd(menu), { release = true }) -- L windows to launch application
-hl.bind("SUPER_R", hl.dsp.exec_cmd(menu), { release = true }) -- R Windows to launch application
+hl.bind("Super_R", hl.dsp.exec_cmd(menu), { release = true }) -- R Windows to launch application
 
 hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m window")) -- Take a screenshot of a window
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m region")) -- Take a screenshot of an area defined by the mouse
@@ -286,7 +290,7 @@ hl.bind(mms .. "+ Print", hl.dsp.exec_cmd("hyprpicker"))
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
-local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
+hl.bind(mainMod .. " + C", hl.dsp.window.close())
 
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
@@ -306,24 +310,10 @@ hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 10 do
   local key = i % 10 -- 10 maps to key 0
- 
+
   -- For the 4th workspace, check the current monitor, and make sure it moves there
   if i == 4 then
-    local prev_window = hl.get_active_window()
-
     hl.bind(mainMod .. " + " .. key, function()
-      hl.notification.create({ 
-        text = prev_window.title, 
-        duration = 3000,           -- Duration in milliseconds
-        icon = 5,                  -- (Optional) Icon ID number
-        font_size = 13             -- (Optional) Font size
-    })
-
-
-      -- Get the active window in the workplace
-      
-      
-
       -- Move the workspace to the current monitor
       hl.dispatch(hl.dsp.workspace.move({workspace = 4, monitor = "current"}))
 
@@ -366,7 +356,6 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
-
 -- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
 -- and https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 
@@ -377,14 +366,15 @@ require("window_rules")
 require("workspace_rules")
 
 -- Example window rules that are useful
-
-local suppressMaximizeRule = hl.window_rule({
+-- local suppressMaximizeRule = hl.window_rule({
+hl.window_rule({
     -- Ignore maximize requests from all apps. You'll probably like this.
     name  = "suppress-maximize-events",
     match = { class = ".*" },
 
     suppress_event = "maximize",
 })
+
 -- suppressMaximizeRule:set_enabled(false)
 
 hl.window_rule({
@@ -408,5 +398,6 @@ hl.window_rule({
 --     match = { namespace = "^my-overlay$" },
 --     no_anim = true,
 -- })
+
 -- overlayLayerRule:set_enabled(false)
 

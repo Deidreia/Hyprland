@@ -42,3 +42,19 @@ end)
 vim.opt.colorcolumn = "100"
 -- set colorcolum=100
 vim.api.nvim_set_hl(0, "ColorColumn", {bg = "#2c323c" })
+
+-- Point to LSP server
+vim.lsp.config('pyright', {
+  cmd = { '~/.local/share/nvim/mason/bin/pyright-langserver', '--stdio' },
+})
+
+-- Enable LSP
+vim.lsp.enable("pyright")
+
+-- Point the LSP to the hyprland folder
+vim.lsp.config("lua_ls", {
+  root_markers = { "~/.config/hypr", ".luarc.json" },
+})
+
+-- Show LSP info on mouse hover
+

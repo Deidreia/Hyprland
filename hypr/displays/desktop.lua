@@ -12,7 +12,7 @@
 
 -- QD OLED
 hl.monitor({
-  output = "DP-3",
+  output = "desc: Microstep MAG 271QPX E2",
   mode = "2560x1440@239.99",
   position = "0x0",
   scale = 1.00,
@@ -20,7 +20,7 @@ hl.monitor({
 
 -- Nano IPS
 hl.monitor({
-  output = "DP-2",
+  output = "desc: LG Electronics 27GL850 006NTBK5D877",
   mode = "2560x1440@144",
   position = "2560x0",
   scale = 1.00,

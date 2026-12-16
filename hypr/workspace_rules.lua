@@ -21,7 +21,7 @@ Version: 12-14-26
 --- Workspace 1 lives exclusively on the left monitor
 hl.workspace_rule({
   workspace = "1",
-  -- monitor = "DP-7",
+  monitor = "desc: Microstep MAG 271QPX E2",
   default = true,
 })
 
@@ -45,13 +45,22 @@ hl.workspace_rule({
   workspace = "4",
   -- layout = "lua:cyclic",
   layout = "scrolling",
-  on_created_empty = "fish -c \"/home/dannyf/.config/hypr/scripts/open_firefox.fish\"",
+  -- on_created_empty = "fish -c \"/home/dannyf/.config/hypr/scripts/open_firefox.fish\"",
 })
+
+hl.on("workspace.created", function(ws)
+  if ws.name == "4" and ws.is_empty then
+    os.execute("fish -c \"/home/dannyf/.config/hypr/scripts/open_firefox.fish\"")
+  end
+end
+)
+
+
 
 -- Workspace 5
 hl.workspace_rule({
   workspace = "5",
-  layout = "lua:cyclic",  
+  layout = "lua:cyclic",
 })
 
 -- Workspace 10 (Games)
@@ -68,11 +77,25 @@ hl.workspace_rule({
 -- Move the selected workspace (via keybind) the the selected diplay (via mouse)
 for curr_workspace = 0, 9 do
   hl.bind("SUPER + T + " .. curr_workspace, function()
-    local curr_monitor = hl.get_monitor_at_cursor() 
+    local curr_monitor = hl.get_monitor_at_cursor()
+    local move
 
-    -- Move the selected workspace to the current monitor
-    hl.dispatch(hl.dsp.workspace.move({ workspace = curr_workspace, monitor = curr_monitor.name }))
-    -- Focus on the newly moved workspace
-    hl.dispatch(hl.dsp.focus({ workspace = curr_workspace }))
+    -- Check to make sure we have our cursor on a monitor
+    if curr_monitor~= nil then
+      -- Check to see if we can perform the move
+      move = hl.dsp.workspace.move({
+        workspace = curr_workspace,
+        monitor = curr_monitor.name
+      })
+    end
+
+    -- Move the selected workspace to the current monitor if the move is valid
+    if move ~= nil then
+      hl.dispatch(move)
+
+      -- Focus on the newly moved workspace
+      hl.dispatch(hl.dsp.focus({ workspace = curr_workspace }))
+    end
+
   end)
 end

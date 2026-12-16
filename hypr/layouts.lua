@@ -20,7 +20,7 @@ hl.config({
 
         -- if enabled, the split (side/top) will not change regardless 
         -- of what happens to the container. (Default = false)
-        preserve_split = false, 
+        preserve_split = false,
 
         -- if enabled, allows a more precise control over the window split direction based on 
         -- the cursor’s position. The window is conceptually divided into four triangles, 

@@ -87,7 +87,7 @@ hl.window_rule({
   match = {
     class = "Spotify"
   },
-  workspace = "3 silent", 
+  workspace = "3 silent",
   move = {"monitor_w / 10", "monitor_h"}
 })
 
@@ -134,7 +134,6 @@ hl.window_rule({
     title = "KDE Connect( [a-zA-Z]*)*"
   },
   workspace = "5",
-  
 })
 
 -- KDE Connect SMS
@@ -191,7 +190,7 @@ hl.on("window.close", function(window)
     -- Move back to steam after killing a steam game
     -- TODO make this also check if you are in the workspace that the game is running in.
     if string.find(window.class, "steam_app_") or string.find(window.class, "Minecraft") then
-     
+
       hl.dispatch(hl.dsp.focus({ workspace = "2" }))
     end
 

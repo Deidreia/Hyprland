@@ -1,0 +1,6 @@
+{
+  "$schema": "https://githubusercontent.com",
+  "diagnostics": {
+    "globals": ["vim"]
+  }
+}
