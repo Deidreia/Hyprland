@@ -13,7 +13,7 @@ Version: 8-1-26
 
 hl.on("hyprland.start", function ()
   -- My stuff
-  hl.exec_cmd("steam")    -- Lanuch Steam
+  hl.exec_cmd("/usr/bin/steam") -- Launch Steam
   hl.exec_cmd("discord")  -- Launch discord
 
   -- Launch spotify after discord opens to ensure it will be discord on the left, and 
@@ -34,7 +34,7 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")     -- GUI polkit
 
   -- Hyprprograms
-  hl.exec_cmd("hyprpolkitagent")  -- Authentication Daemon
+  -- hl.exec_cmd("hyprpolkitagent")  -- Authentication Daemon
   hl.exec_cmd("hyprpaper")        -- Desktop Background
   hl.exec_cmd("hyprsunset")       -- Bluelight filter at night
   hl.exec_cmd("hypridle")         -- Start the Idling daemon to save power
